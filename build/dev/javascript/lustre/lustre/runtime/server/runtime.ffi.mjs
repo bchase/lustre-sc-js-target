@@ -209,8 +209,13 @@ export class Runtime {
 }
 
 export const start = (app, flags) => {
+  console.log("BEGIN `lustre/runtime/server/runtime.ffi.mjs` `start`")
+  console.log("`app`:", app);
+  console.log("`flags`:", flags);
+  const init = app.init(flags);
+  console.log("RESULT `app.init(flags)`:", init)
   return new Runtime(
-    app.init(flags),
+    init,
     app.update,
     app.view,
     app.on_attribute_change,
