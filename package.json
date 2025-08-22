@@ -1,0 +1,20 @@
+{
+  "name": "lustre-counter-js",
+  "version": "1.0.0",
+  "description": "A Lustre server component counter targeting JavaScript",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "build": "gleam build",
+    "start": "node server.mjs",
+    "dev": "gleam build && node server.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.14.0"
+  },
+  "devDependencies": {
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
