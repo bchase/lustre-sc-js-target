@@ -1,0 +1,64 @@
+$ gleam build && npm run dev
+   Compiled in 0.05s
+
+> lustre-counter-js@1.0.0 dev
+> gleam build && node server.mjs
+
+   Compiled in 0.05s
+Starting Lustre Server Component Counter...
+WebSocket server setup complete on /ws
+🚀 Lustre Server Component Counter running on http://localhost:3000
+New WebSocket connection established
+src/app.gleam:86
+"BEGIN `init_counter_socket`"
+src/counter.gleam:14
+"component"
+src/app.gleam:88
+"SUCCEEDED `counter.component()`"
+src/app.gleam:89
+App(init: //fn(a) { ... }, update: //fn(a, b) { ... }, view: //fn(a) { ... }, config: Config(open_shadow_root: True, adopt_styles: True, delegates_focus: False, attributes: [], properties: [], contexts: [], is_form_associated: False, on_form_autofill: None, on_form_reset: None, on_form_restore: None))
+BEGIN `lustre/runtime/server/runtime.ffi.mjs` `start`
+`app`: App {
+  init: [Function: init$1],
+  update: [Function: update$1],
+  view: [Function: view],
+  config: Config {
+    open_shadow_root: true,
+    adopt_styles: true,
+    delegates_focus: false,
+    attributes: Empty {},
+    properties: Empty {},
+    contexts: Empty {},
+    is_form_associated: false,
+    on_form_autofill: None {},
+    on_form_reset: None {},
+    on_form_restore: None {}
+  }
+}
+`flags`: undefined
+RESULT `app.init(flags)`: [
+  0,
+  Effect {
+    synchronous: Empty {},
+    before_paint: Empty {},
+    after_paint: Empty {}
+  }
+]
+file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/gleam_stdlib/gleam/list.mjs:466
+      let first$1 = list.head;
+                         ^
+
+TypeError: Cannot read properties of undefined (reading 'head')
+    at Module.fold (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/gleam_stdlib/gleam/list.mjs:466:26)
+    at add_attributes (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre/lustre/vdom/events.mjs:132:16)
+    at do_add_child (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre/lustre/vdom/events.mjs:265:12)
+    at add_child (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre/lustre/vdom/events.mjs:270:18)
+    at Module.from_node (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre/lustre/vdom/events.mjs:280:10)
+    at new Runtime (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre/lustre/runtime/server/runtime.ffi.mjs:44:27)
+    at Module.start (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre/lustre/runtime/server/runtime.ffi.mjs:218:10)
+    at Module.init_counter_socket (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre_counter_js/app.mjs:100:19)
+    at WebSocketServer.<anonymous> (file:///home/bosco/dev/lustre-sc-electron/websocket_server.mjs:31:36)
+    at WebSocketServer.emit (node:events:513:28)
+
+Node.js v23.5.0
+$
