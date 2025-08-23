@@ -1,5 +1,5 @@
 -module(lustre@vdom@vattr).
--compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch]).
+-compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "src/lustre/vdom/vattr.gleam").
 -export([merge/2, compare/2, prepare/1, attribute/2, to_string_tree/3, property/2, event/8, to_json/1]).
 -export_type([attribute/1, handler/1, event_behaviour/0]).
@@ -14,12 +14,12 @@
 
 ?MODULEDOC(false).
 
--type attribute(MSF) :: {attribute, integer(), binary(), binary()} |
+-type attribute(MTH) :: {attribute, integer(), binary(), binary()} |
     {property, integer(), binary(), gleam@json:json()} |
     {event,
         integer(),
         binary(),
-        gleam@dynamic@decode:decoder(handler(MSF)),
+        gleam@dynamic@decode:decoder(handler(MTH)),
         list(binary()),
         event_behaviour(),
         event_behaviour(),
@@ -27,7 +27,7 @@
         integer(),
         integer()}.
 
--type handler(MSG) :: {handler, boolean(), boolean(), MSG}.
+-type handler(MTI) :: {handler, boolean(), boolean(), MTI}.
 
 -type event_behaviour() :: {never, integer()} |
     {possible, integer()} |
@@ -35,7 +35,7 @@
 
 -file("src/lustre/vdom/vattr.gleam", 108).
 ?DOC(false).
--spec merge(list(attribute(MSV)), list(attribute(MSV))) -> list(attribute(MSV)).
+-spec merge(list(attribute(MTX)), list(attribute(MTX))) -> list(attribute(MTX)).
 merge(Attributes, Merged) ->
     case Attributes of
         [] ->
@@ -70,13 +70,13 @@ merge(Attributes, Merged) ->
 
 -file("src/lustre/vdom/vattr.gleam", 147).
 ?DOC(false).
--spec compare(attribute(MTC), attribute(MTC)) -> gleam@order:order().
+-spec compare(attribute(MUE), attribute(MUE)) -> gleam@order:order().
 compare(A, B) ->
     gleam@string:compare(erlang:element(3, A), erlang:element(3, B)).
 
 -file("src/lustre/vdom/vattr.gleam", 94).
 ?DOC(false).
--spec prepare(list(attribute(MSQ))) -> list(attribute(MSQ)).
+-spec prepare(list(attribute(MTS))) -> list(attribute(MTS)).
 prepare(Attributes) ->
     case Attributes of
         [] ->
@@ -189,14 +189,14 @@ property(Name, Value) ->
 ?DOC(false).
 -spec event(
     binary(),
-    gleam@dynamic@decode:decoder(handler(MSL)),
+    gleam@dynamic@decode:decoder(handler(MTN)),
     list(binary()),
     event_behaviour(),
     event_behaviour(),
     boolean(),
     integer(),
     integer()
-) -> attribute(MSL).
+) -> attribute(MTN).
 event(
     Name,
     Handler,

@@ -1,5 +1,5 @@
 -module(lustre@internals@json_object_builder).
--compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch]).
+-compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "src/lustre/internals/json_object_builder.gleam").
 -export([new/0, json/3, tagged/1, build/1, string/3, int/3, bool/3, list/4, object/3]).
 
@@ -82,8 +82,8 @@ bool(Entries, Key, Value) ->
 -spec list(
     list({binary(), gleam@json:json()}),
     binary(),
-    list(MRO),
-    fun((MRO) -> gleam@json:json())
+    list(MSQ),
+    fun((MSQ) -> gleam@json:json())
 ) -> list({binary(), gleam@json:json()}).
 list(Entries, Key, Values, To_json) ->
     case Values of

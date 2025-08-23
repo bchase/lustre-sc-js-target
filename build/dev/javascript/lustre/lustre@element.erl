@@ -1,5 +1,5 @@
 -module(lustre@element).
--compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch]).
+-compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "src/lustre/element.gleam").
 -export([element/3, namespaced/4, advanced/6, text/1, none/0, fragment/1, unsafe_raw_html/4, map/2, to_string/1, to_document_string/1, to_string_tree/1, to_document_string_tree/1, to_readable_string/1]).
 
@@ -54,9 +54,9 @@
 ).
 -spec element(
     binary(),
-    list(lustre@vdom@vattr:attribute(OQQ)),
-    list(lustre@vdom@vnode:element(OQQ))
-) -> lustre@vdom@vnode:element(OQQ).
+    list(lustre@vdom@vattr:attribute(ORS)),
+    list(lustre@vdom@vnode:element(ORS))
+) -> lustre@vdom@vnode:element(ORS).
 element(Tag, Attributes, Children) ->
     lustre@vdom@vnode:element(
         <<""/utf8>>,
@@ -78,9 +78,9 @@ element(Tag, Attributes, Children) ->
 -spec namespaced(
     binary(),
     binary(),
-    list(lustre@vdom@vattr:attribute(OQW)),
-    list(lustre@vdom@vnode:element(OQW))
-) -> lustre@vdom@vnode:element(OQW).
+    list(lustre@vdom@vattr:attribute(ORY)),
+    list(lustre@vdom@vnode:element(ORY))
+) -> lustre@vdom@vnode:element(ORY).
 namespaced(Namespace, Tag, Attributes, Children) ->
     lustre@vdom@vnode:element(
         <<""/utf8>>,
@@ -104,11 +104,11 @@ namespaced(Namespace, Tag, Attributes, Children) ->
 -spec advanced(
     binary(),
     binary(),
-    list(lustre@vdom@vattr:attribute(ORC)),
-    list(lustre@vdom@vnode:element(ORC)),
+    list(lustre@vdom@vattr:attribute(OSE)),
+    list(lustre@vdom@vnode:element(OSE)),
     boolean(),
     boolean()
-) -> lustre@vdom@vnode:element(ORC).
+) -> lustre@vdom@vnode:element(OSE).
 advanced(Namespace, Tag, Attributes, Children, Self_closing, Void) ->
     lustre@vdom@vnode:element(
         <<""/utf8>>,
@@ -154,7 +154,7 @@ none() ->
     " `<div>` or other container element, or returning multiple elements in places\n"
     " where only one `Element` is expected.\n"
 ).
--spec fragment(list(lustre@vdom@vnode:element(ORM))) -> lustre@vdom@vnode:element(ORM).
+-spec fragment(list(lustre@vdom@vnode:element(OSO))) -> lustre@vdom@vnode:element(OSO).
 fragment(Children) ->
     lustre@vdom@vnode:fragment(
         <<""/utf8>>,
@@ -177,9 +177,9 @@ fragment(Children) ->
 -spec unsafe_raw_html(
     binary(),
     binary(),
-    list(lustre@vdom@vattr:attribute(ORQ)),
+    list(lustre@vdom@vattr:attribute(OSS)),
     binary()
-) -> lustre@vdom@vnode:element(ORQ).
+) -> lustre@vdom@vnode:element(OSS).
 unsafe_raw_html(Namespace, Tag, Attributes, Inner_html) ->
     lustre@vdom@vnode:unsafe_inner_html(
         <<""/utf8>>,
@@ -199,7 +199,7 @@ unsafe_raw_html(Namespace, Tag, Attributes, Inner_html) ->
     "\n"
     " Think of it like `list.map` or `result.map` but for HTML events!\n"
 ).
--spec map(lustre@vdom@vnode:element(ORU), fun((ORU) -> ORW)) -> lustre@vdom@vnode:element(ORW).
+-spec map(lustre@vdom@vnode:element(OSW), fun((OSW) -> OSY)) -> lustre@vdom@vnode:element(OSY).
 map(Element, F) ->
     Mapper = gleam@function:identity(
         lustre@vdom@events:compose_mapper(
@@ -209,38 +209,35 @@ map(Element, F) ->
     ),
     case Element of
         {fragment, _, _, _, Children, Keyed_children} ->
-            _record = Element,
             {fragment,
-                erlang:element(2, _record),
-                erlang:element(3, _record),
+                erlang:element(2, Element),
+                erlang:element(3, Element),
                 Mapper,
                 gleam@function:identity(Children),
                 gleam@function:identity(Keyed_children)};
 
         {element, _, _, _, _, _, Attributes, Children@1, Keyed_children@1, _, _} ->
-            _record@1 = Element,
             {element,
-                erlang:element(2, _record@1),
-                erlang:element(3, _record@1),
+                erlang:element(2, Element),
+                erlang:element(3, Element),
                 Mapper,
-                erlang:element(5, _record@1),
-                erlang:element(6, _record@1),
+                erlang:element(5, Element),
+                erlang:element(6, Element),
                 gleam@function:identity(Attributes),
                 gleam@function:identity(Children@1),
                 gleam@function:identity(Keyed_children@1),
-                erlang:element(10, _record@1),
-                erlang:element(11, _record@1)};
+                erlang:element(10, Element),
+                erlang:element(11, Element)};
 
         {unsafe_inner_html, _, _, _, _, _, Attributes@1, _} ->
-            _record@2 = Element,
             {unsafe_inner_html,
-                erlang:element(2, _record@2),
-                erlang:element(3, _record@2),
+                erlang:element(2, Element),
+                erlang:element(3, Element),
                 Mapper,
-                erlang:element(5, _record@2),
-                erlang:element(6, _record@2),
+                erlang:element(5, Element),
+                erlang:element(6, Element),
                 gleam@function:identity(Attributes@1),
-                erlang:element(8, _record@2)};
+                erlang:element(8, Element)};
 
         {text, _, _, _, _} ->
             gleam@function:identity(Element)

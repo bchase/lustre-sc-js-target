@@ -1,5 +1,5 @@
 -module(lustre@element@keyed).
--compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch]).
+-compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "src/lustre/element/keyed.gleam").
 -export([element/3, namespaced/4, fragment/1, ul/2, ol/2, 'div'/2, tbody/2, dl/2]).
 
@@ -67,11 +67,11 @@
 
 -file("src/lustre/element/keyed.gleam", 184).
 -spec do_extract_keyed_children(
-    list({binary(), lustre@vdom@vnode:element(TUP)}),
-    lustre@internals@mutable_map:mutable_map(binary(), lustre@vdom@vnode:element(TUP)),
-    list(lustre@vdom@vnode:element(TUP))
-) -> {lustre@internals@mutable_map:mutable_map(binary(), lustre@vdom@vnode:element(TUP)),
-    list(lustre@vdom@vnode:element(TUP))}.
+    list({binary(), lustre@vdom@vnode:element(TSN)}),
+    lustre@internals@mutable_map:mutable_map(binary(), lustre@vdom@vnode:element(TSN)),
+    list(lustre@vdom@vnode:element(TSN))
+) -> {lustre@internals@mutable_map:mutable_map(binary(), lustre@vdom@vnode:element(TSN)),
+    list(lustre@vdom@vnode:element(TSN))}.
 do_extract_keyed_children(Key_children_pairs, Keyed_children, Children) ->
     case Key_children_pairs of
         [] ->
@@ -91,8 +91,8 @@ do_extract_keyed_children(Key_children_pairs, Keyed_children, Children) ->
     end.
 
 -file("src/lustre/element/keyed.gleam", 178).
--spec extract_keyed_children(list({binary(), lustre@vdom@vnode:element(TUH)})) -> {lustre@internals@mutable_map:mutable_map(binary(), lustre@vdom@vnode:element(TUH)),
-    list(lustre@vdom@vnode:element(TUH))}.
+-spec extract_keyed_children(list({binary(), lustre@vdom@vnode:element(TSF)})) -> {lustre@internals@mutable_map:mutable_map(binary(), lustre@vdom@vnode:element(TSF)),
+    list(lustre@vdom@vnode:element(TSF))}.
 extract_keyed_children(Children) ->
     do_extract_keyed_children(Children, gleam@dict:new(), []).
 
@@ -109,9 +109,9 @@ extract_keyed_children(Children) ->
 ).
 -spec element(
     binary(),
-    list(lustre@vdom@vattr:attribute(TSN)),
-    list({binary(), lustre@vdom@vnode:element(TSN)})
-) -> lustre@vdom@vnode:element(TSN).
+    list(lustre@vdom@vattr:attribute(TQL)),
+    list({binary(), lustre@vdom@vnode:element(TQL)})
+) -> lustre@vdom@vnode:element(TQL).
 element(Tag, Attributes, Children) ->
     {Keyed_children, Children@1} = extract_keyed_children(Children),
     lustre@vdom@vnode:element(
@@ -140,9 +140,9 @@ element(Tag, Attributes, Children) ->
 -spec namespaced(
     binary(),
     binary(),
-    list(lustre@vdom@vattr:attribute(TST)),
-    list({binary(), lustre@vdom@vnode:element(TST)})
-) -> lustre@vdom@vnode:element(TST).
+    list(lustre@vdom@vattr:attribute(TQR)),
+    list({binary(), lustre@vdom@vnode:element(TQR)})
+) -> lustre@vdom@vnode:element(TQR).
 namespaced(Namespace, Tag, Attributes, Children) ->
     {Keyed_children, Children@1} = extract_keyed_children(Children),
     lustre@vdom@vnode:element(
@@ -168,7 +168,7 @@ namespaced(Namespace, Tag, Attributes, Children) ->
     " > but it doesn't have to be unique across the whole application. It's fine to\n"
     " > use the same key in different lists.\n"
 ).
--spec fragment(list({binary(), lustre@vdom@vnode:element(TSZ)})) -> lustre@vdom@vnode:element(TSZ).
+-spec fragment(list({binary(), lustre@vdom@vnode:element(TQX)})) -> lustre@vdom@vnode:element(TQX).
 fragment(Children) ->
     {Keyed_children, Children@1} = extract_keyed_children(Children),
     lustre@vdom@vnode:fragment(
@@ -180,40 +180,40 @@ fragment(Children) ->
 
 -file("src/lustre/element/keyed.gleam", 141).
 -spec ul(
-    list(lustre@vdom@vattr:attribute(TTD)),
-    list({binary(), lustre@vdom@vnode:element(TTD)})
-) -> lustre@vdom@vnode:element(TTD).
+    list(lustre@vdom@vattr:attribute(TRB)),
+    list({binary(), lustre@vdom@vnode:element(TRB)})
+) -> lustre@vdom@vnode:element(TRB).
 ul(Attributes, Children) ->
     element(<<"ul"/utf8>>, Attributes, Children).
 
 -file("src/lustre/element/keyed.gleam", 148).
 -spec ol(
-    list(lustre@vdom@vattr:attribute(TTJ)),
-    list({binary(), lustre@vdom@vnode:element(TTJ)})
-) -> lustre@vdom@vnode:element(TTJ).
+    list(lustre@vdom@vattr:attribute(TRH)),
+    list({binary(), lustre@vdom@vnode:element(TRH)})
+) -> lustre@vdom@vnode:element(TRH).
 ol(Attributes, Children) ->
     element(<<"ol"/utf8>>, Attributes, Children).
 
 -file("src/lustre/element/keyed.gleam", 155).
 -spec 'div'(
-    list(lustre@vdom@vattr:attribute(TTP)),
-    list({binary(), lustre@vdom@vnode:element(TTP)})
-) -> lustre@vdom@vnode:element(TTP).
+    list(lustre@vdom@vattr:attribute(TRN)),
+    list({binary(), lustre@vdom@vnode:element(TRN)})
+) -> lustre@vdom@vnode:element(TRN).
 'div'(Attributes, Children) ->
     element(<<"div"/utf8>>, Attributes, Children).
 
 -file("src/lustre/element/keyed.gleam", 162).
 -spec tbody(
-    list(lustre@vdom@vattr:attribute(TTV)),
-    list({binary(), lustre@vdom@vnode:element(TTV)})
-) -> lustre@vdom@vnode:element(TTV).
+    list(lustre@vdom@vattr:attribute(TRT)),
+    list({binary(), lustre@vdom@vnode:element(TRT)})
+) -> lustre@vdom@vnode:element(TRT).
 tbody(Attributes, Children) ->
     element(<<"tbody"/utf8>>, Attributes, Children).
 
 -file("src/lustre/element/keyed.gleam", 169).
 -spec dl(
-    list(lustre@vdom@vattr:attribute(TUB)),
-    list({binary(), lustre@vdom@vnode:element(TUB)})
-) -> lustre@vdom@vnode:element(TUB).
+    list(lustre@vdom@vattr:attribute(TRZ)),
+    list({binary(), lustre@vdom@vnode:element(TRZ)})
+) -> lustre@vdom@vnode:element(TRZ).
 dl(Attributes, Children) ->
     element(<<"dl"/utf8>>, Attributes, Children).

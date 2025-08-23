@@ -124,14 +124,6 @@ export class MonitorReportedDown extends $CustomType {
   }
 }
 
-export class SelfDispatchedMessages extends $CustomType {
-  constructor(messages, effect) {
-    super();
-    this.messages = messages;
-    this.effect = effect;
-  }
-}
-
 export class SystemRequestedShutdown extends $CustomType {}
 
 function handle_attribute_change(attributes, name, value) {

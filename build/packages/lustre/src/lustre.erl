@@ -1,5 +1,5 @@
 -module(lustre).
--compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch]).
+-compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "src/lustre.gleam").
 -export([component/4, application/3, element/1, simple/3, register/2, send/2, dispatch/1, shutdown/0, is_browser/0, start/3, is_registered/1, start_server_component/2]).
 -export_type([app/3, error/0, runtime/1]).
@@ -171,11 +171,11 @@
     "\n"
 ).
 
--opaque app(SPE, SPF, SPG) :: {app,
-        fun((SPE) -> {SPF, lustre@effect:effect(SPG)}),
-        fun((SPF, SPG) -> {SPF, lustre@effect:effect(SPG)}),
-        fun((SPF) -> lustre@vdom@vnode:element(SPG)),
-        lustre@component:config(SPG)}.
+-opaque app(SNC, SND, SNE) :: {app,
+        fun((SNC) -> {SND, lustre@effect:effect(SNE)}),
+        fun((SND, SNE) -> {SND, lustre@effect:effect(SNE)}),
+        fun((SND) -> lustre@vdom@vnode:element(SNE)),
+        lustre@component:config(SNE)}.
 
 -type error() :: {actor_error, gleam@otp@actor:start_error()} |
     {bad_component_name, binary()} |
@@ -183,7 +183,7 @@
     {element_not_found, binary()} |
     not_a_browser.
 
--type runtime(SPH) :: any() | {gleam_phantom, SPH}.
+-type runtime(SNF) :: any() | {gleam_phantom, SNF}.
 
 -file("src/lustre.gleam", 307).
 ?DOC(
@@ -206,11 +206,11 @@
     " > loop.\n"
 ).
 -spec component(
-    fun((SQG) -> {SQH, lustre@effect:effect(SQI)}),
-    fun((SQH, SQI) -> {SQH, lustre@effect:effect(SQI)}),
-    fun((SQH) -> lustre@vdom@vnode:element(SQI)),
-    list(lustre@component:option(SQI))
-) -> app(SQG, SQH, SQI).
+    fun((SOE) -> {SOF, lustre@effect:effect(SOG)}),
+    fun((SOF, SOG) -> {SOF, lustre@effect:effect(SOG)}),
+    fun((SOF) -> lustre@vdom@vnode:element(SOG)),
+    list(lustre@component:option(SOG))
+) -> app(SOE, SOF, SOG).
 component(Init, Update, View, Options) ->
     {app, Init, Update, View, lustre@component:new(Options)}.
 
@@ -225,10 +225,10 @@ component(Init, Update, View, Options) ->
     " [HTTP requests example](https://github.com/lustre-labs/lustre/tree/main/examples/05-http-requests).\n"
 ).
 -spec application(
-    fun((SPX) -> {SPY, lustre@effect:effect(SPZ)}),
-    fun((SPY, SPZ) -> {SPY, lustre@effect:effect(SPZ)}),
-    fun((SPY) -> lustre@vdom@vnode:element(SPZ))
-) -> app(SPX, SPY, SPZ).
+    fun((SNV) -> {SNW, lustre@effect:effect(SNX)}),
+    fun((SNW, SNX) -> {SNW, lustre@effect:effect(SNX)}),
+    fun((SNW) -> lustre@vdom@vnode:element(SNX))
+) -> app(SNV, SNW, SNX).
 application(Init, Update, View) ->
     {app, Init, Update, View, lustre@component:new([])}.
 
@@ -238,7 +238,7 @@ application(Init, Update, View) ->
     " primarily used for demonstration purposes. It renders a static Lustre `Element`\n"
     " on the page and does not have any state or update logic.\n"
 ).
--spec element(lustre@vdom@vnode:element(SPK)) -> app(any(), nil, SPK).
+-spec element(lustre@vdom@vnode:element(SNI)) -> app(any(), nil, SNI).
 element(View) ->
     application(
         fun(_) -> {nil, lustre@effect:none()} end,
@@ -257,17 +257,17 @@ element(View) ->
     " you'll want to use the [`application`](#application) constructor instead.\n"
 ).
 -spec simple(
-    fun((SPQ) -> SPR),
-    fun((SPR, SPS) -> SPR),
-    fun((SPR) -> lustre@vdom@vnode:element(SPS))
-) -> app(SPQ, SPR, SPS).
+    fun((SNO) -> SNP),
+    fun((SNP, SNQ) -> SNP),
+    fun((SNP) -> lustre@vdom@vnode:element(SNQ))
+) -> app(SNO, SNP, SNQ).
 simple(Init, Update, View) ->
     Init@1 = fun(Start_args) -> {Init(Start_args), lustre@effect:none()} end,
     Update@1 = fun(Model, Msg) -> {Update(Model, Msg), lustre@effect:none()} end,
     application(Init@1, Update@1, View).
 
 -file("src/lustre.gleam", 341).
--spec do_start(app(SRA, any(), SRC), binary(), SRA) -> {ok, runtime(SRC)} |
+-spec do_start(app(SOY, any(), SPA), binary(), SOY) -> {ok, runtime(SPA)} |
     {error, error()}.
 do_start(_, _, _) ->
     {error, not_a_browser}.
@@ -305,7 +305,7 @@ register(_, _) ->
     " primarily used for sending decoded client messages to a server component's\n"
     " runtime.\n"
 ).
--spec send(runtime(SRZ), lustre@runtime@server@runtime:message(SRZ)) -> nil.
+-spec send(runtime(SPX), lustre@runtime@server@runtime:message(SPX)) -> nil.
 send(Runtime, Message) ->
     gleam@erlang@process:send(Runtime, Message).
 
@@ -315,7 +315,7 @@ send(Runtime, Message) ->
     " used as a way for the outside world to communicate with a Lustre app without\n"
     " the app needing to initiate things with an effect.\n"
 ).
--spec dispatch(SSC) -> lustre@runtime@server@runtime:message(SSC).
+-spec dispatch(SQA) -> lustre@runtime@server@runtime:message(SQA).
 dispatch(Msg) ->
     {effect_dispatched_message, Msg}.
 
@@ -358,7 +358,7 @@ is_browser() ->
     " The third argument is the starting data for the application. This is passed\n"
     " to the application's `init` function.\n"
 ).
--spec start(app(SQR, any(), SQT), binary(), SQR) -> {ok, runtime(SQT)} |
+-spec start(app(SOP, any(), SOR), binary(), SOP) -> {ok, runtime(SOR)} |
     {error, error()}.
 start(App, Selector, Start_args) ->
     gleam@bool:guard(
@@ -389,7 +389,7 @@ is_registered(_) ->
     " A server component will keep running until the program is terminated or the\n"
     " [`shutdown`](#shutdown) action is sent to it.\n"
 ).
--spec start_server_component(app(SRJ, any(), SRL), SRJ) -> {ok, runtime(SRL)} |
+-spec start_server_component(app(SPH, any(), SPJ), SPH) -> {ok, runtime(SPJ)} |
     {error, error()}.
 start_server_component(App, Start_args) ->
     _pipe = (erlang:element(2, App))(Start_args),

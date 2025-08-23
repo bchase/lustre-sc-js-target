@@ -1,5 +1,5 @@
 -module(lustre@component).
--compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch]).
+-compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "src/lustre/component.gleam").
 -export([new/1, on_attribute_change/2, on_property_change/2, on_context_change/2, form_associated/0, on_form_autofill/1, on_form_reset/1, on_form_restore/1, open_shadow_root/1, adopt_styles/1, delegates_focus/1, to_server_component_config/1, default_slot/2, named_slot/3, part/1, parts/1, exportparts/1, slot/1, set_form_value/1, clear_form_value/0, set_pseudo_state/1, remove_pseudo_state/1]).
 -export_type([config/1, option/1]).
@@ -49,23 +49,23 @@
     "\n"
 ).
 
--opaque config(SFD) :: {config,
+-opaque config(SDB) :: {config,
         boolean(),
         boolean(),
         boolean(),
-        list({binary(), fun((binary()) -> {ok, SFD} | {error, nil})}),
-        list({binary(), gleam@dynamic@decode:decoder(SFD)}),
-        list({binary(), gleam@dynamic@decode:decoder(SFD)}),
+        list({binary(), fun((binary()) -> {ok, SDB} | {error, nil})}),
+        list({binary(), gleam@dynamic@decode:decoder(SDB)}),
+        list({binary(), gleam@dynamic@decode:decoder(SDB)}),
         boolean(),
-        gleam@option:option(fun((binary()) -> SFD)),
-        gleam@option:option(SFD),
-        gleam@option:option(fun((binary()) -> SFD))}.
+        gleam@option:option(fun((binary()) -> SDB)),
+        gleam@option:option(SDB),
+        gleam@option:option(fun((binary()) -> SDB))}.
 
--opaque option(SFE) :: {option, fun((config(SFE)) -> config(SFE))}.
+-opaque option(SDC) :: {option, fun((config(SDC)) -> config(SDC))}.
 
 -file("src/lustre/component.gleam", 133).
 ?DOC(false).
--spec new(list(option(SFF))) -> config(SFF).
+-spec new(list(option(SDD))) -> config(SDD).
 new(Options) ->
     Init = {config, true, true, false, [], [], [], false, none, none, none},
     gleam@list:fold(
@@ -85,23 +85,22 @@ new(Options) ->
     " Attributes are always strings, but your decoder is responsible for decoding\n"
     " the string into a message that your component can understand.\n"
 ).
--spec on_attribute_change(binary(), fun((binary()) -> {ok, SFJ} | {error, nil})) -> option(SFJ).
+-spec on_attribute_change(binary(), fun((binary()) -> {ok, SDH} | {error, nil})) -> option(SDH).
 on_attribute_change(Name, Decoder) ->
     {option,
         fun(Config) ->
             Attributes = [{Name, Decoder} | erlang:element(5, Config)],
-            _record = Config,
             {config,
-                erlang:element(2, _record),
-                erlang:element(3, _record),
-                erlang:element(4, _record),
+                erlang:element(2, Config),
+                erlang:element(3, Config),
+                erlang:element(4, Config),
                 Attributes,
-                erlang:element(6, _record),
-                erlang:element(7, _record),
-                erlang:element(8, _record),
-                erlang:element(9, _record),
-                erlang:element(10, _record),
-                erlang:element(11, _record)}
+                erlang:element(6, Config),
+                erlang:element(7, Config),
+                erlang:element(8, Config),
+                erlang:element(9, Config),
+                erlang:element(10, Config),
+                erlang:element(11, Config)}
         end}.
 
 -file("src/lustre/component.gleam", 185).
@@ -114,23 +113,22 @@ on_attribute_change(Name, Decoder) ->
     " Properties can be any JavaScript object. For server components, properties\n"
     " will be any _JSON-serialisable_ value.\n"
 ).
--spec on_property_change(binary(), gleam@dynamic@decode:decoder(SFN)) -> option(SFN).
+-spec on_property_change(binary(), gleam@dynamic@decode:decoder(SDL)) -> option(SDL).
 on_property_change(Name, Decoder) ->
     {option,
         fun(Config) ->
             Properties = [{Name, Decoder} | erlang:element(6, Config)],
-            _record = Config,
             {config,
-                erlang:element(2, _record),
-                erlang:element(3, _record),
-                erlang:element(4, _record),
-                erlang:element(5, _record),
+                erlang:element(2, Config),
+                erlang:element(3, Config),
+                erlang:element(4, Config),
+                erlang:element(5, Config),
                 Properties,
-                erlang:element(7, _record),
-                erlang:element(8, _record),
-                erlang:element(9, _record),
-                erlang:element(10, _record),
-                erlang:element(11, _record)}
+                erlang:element(7, Config),
+                erlang:element(8, Config),
+                erlang:element(9, Config),
+                erlang:element(10, Config),
+                erlang:element(11, Config)}
         end}.
 
 -file("src/lustre/component.gleam", 201).
@@ -144,23 +142,22 @@ on_property_change(Name, Decoder) ->
     " Contexts can be any JavaScript object. For server components, contexts will\n"
     " be any _JSON-serialisable_ value.\n"
 ).
--spec on_context_change(binary(), gleam@dynamic@decode:decoder(SFQ)) -> option(SFQ).
+-spec on_context_change(binary(), gleam@dynamic@decode:decoder(SDO)) -> option(SDO).
 on_context_change(Key, Decoder) ->
     {option,
         fun(Config) ->
             Contexts = [{Key, Decoder} | erlang:element(7, Config)],
-            _record = Config,
             {config,
-                erlang:element(2, _record),
-                erlang:element(3, _record),
-                erlang:element(4, _record),
-                erlang:element(5, _record),
-                erlang:element(6, _record),
+                erlang:element(2, Config),
+                erlang:element(3, Config),
+                erlang:element(4, Config),
+                erlang:element(5, Config),
+                erlang:element(6, Config),
                 Contexts,
-                erlang:element(8, _record),
-                erlang:element(9, _record),
-                erlang:element(10, _record),
-                erlang:element(11, _record)}
+                erlang:element(8, Config),
+                erlang:element(9, Config),
+                erlang:element(10, Config),
+                erlang:element(11, Config)}
         end}.
 
 -file("src/lustre/component.gleam", 216).
@@ -175,18 +172,20 @@ on_context_change(Key, Decoder) ->
 ).
 -spec form_associated() -> option(any()).
 form_associated() ->
-    {option, fun(Config) -> _record = Config,
+    {option,
+        fun(Config) ->
             {config,
-                erlang:element(2, _record),
-                erlang:element(3, _record),
-                erlang:element(4, _record),
-                erlang:element(5, _record),
-                erlang:element(6, _record),
-                erlang:element(7, _record),
+                erlang:element(2, Config),
+                erlang:element(3, Config),
+                erlang:element(4, Config),
+                erlang:element(5, Config),
+                erlang:element(6, Config),
+                erlang:element(7, Config),
                 true,
-                erlang:element(9, _record),
-                erlang:element(10, _record),
-                erlang:element(11, _record)} end}.
+                erlang:element(9, Config),
+                erlang:element(10, Config),
+                erlang:element(11, Config)}
+        end}.
 
 -file("src/lustre/component.gleam", 230).
 ?DOC(
@@ -198,20 +197,22 @@ form_associated() ->
     " > **Note**: server components cannot participate in form submission and configuring\n"
     " > this option will do nothing.\n"
 ).
--spec on_form_autofill(fun((binary()) -> SFV)) -> option(SFV).
+-spec on_form_autofill(fun((binary()) -> SDT)) -> option(SDT).
 on_form_autofill(Handler) ->
-    {option, fun(Config) -> _record = Config,
+    {option,
+        fun(Config) ->
             {config,
-                erlang:element(2, _record),
-                erlang:element(3, _record),
-                erlang:element(4, _record),
-                erlang:element(5, _record),
-                erlang:element(6, _record),
-                erlang:element(7, _record),
+                erlang:element(2, Config),
+                erlang:element(3, Config),
+                erlang:element(4, Config),
+                erlang:element(5, Config),
+                erlang:element(6, Config),
+                erlang:element(7, Config),
                 true,
                 {some, Handler},
-                erlang:element(10, _record),
-                erlang:element(11, _record)} end}.
+                erlang:element(10, Config),
+                erlang:element(11, Config)}
+        end}.
 
 -file("src/lustre/component.gleam", 242).
 ?DOC(
@@ -221,20 +222,22 @@ on_form_autofill(Handler) ->
     " > **Note**: server components cannot participate in form submission and configuring\n"
     " > this option will do nothing.\n"
 ).
--spec on_form_reset(SFX) -> option(SFX).
+-spec on_form_reset(SDV) -> option(SDV).
 on_form_reset(Msg) ->
-    {option, fun(Config) -> _record = Config,
+    {option,
+        fun(Config) ->
             {config,
-                erlang:element(2, _record),
-                erlang:element(3, _record),
-                erlang:element(4, _record),
-                erlang:element(5, _record),
-                erlang:element(6, _record),
-                erlang:element(7, _record),
+                erlang:element(2, Config),
+                erlang:element(3, Config),
+                erlang:element(4, Config),
+                erlang:element(5, Config),
+                erlang:element(6, Config),
+                erlang:element(7, Config),
                 true,
-                erlang:element(9, _record),
+                erlang:element(9, Config),
                 {some, Msg},
-                erlang:element(11, _record)} end}.
+                erlang:element(11, Config)}
+        end}.
 
 -file("src/lustre/component.gleam", 255).
 ?DOC(
@@ -245,20 +248,22 @@ on_form_reset(Msg) ->
     " > **Note**: server components cannot participate in form submission and configuring\n"
     " > this option will do nothing.\n"
 ).
--spec on_form_restore(fun((binary()) -> SFZ)) -> option(SFZ).
+-spec on_form_restore(fun((binary()) -> SDX)) -> option(SDX).
 on_form_restore(Handler) ->
-    {option, fun(Config) -> _record = Config,
+    {option,
+        fun(Config) ->
             {config,
-                erlang:element(2, _record),
-                erlang:element(3, _record),
-                erlang:element(4, _record),
-                erlang:element(5, _record),
-                erlang:element(6, _record),
-                erlang:element(7, _record),
+                erlang:element(2, Config),
+                erlang:element(3, Config),
+                erlang:element(4, Config),
+                erlang:element(5, Config),
+                erlang:element(6, Config),
+                erlang:element(7, Config),
                 true,
-                erlang:element(9, _record),
-                erlang:element(10, _record),
-                {some, Handler}} end}.
+                erlang:element(9, Config),
+                erlang:element(10, Config),
+                {some, Handler}}
+        end}.
 
 -file("src/lustre/component.gleam", 269).
 ?DOC(
@@ -272,18 +277,20 @@ on_form_restore(Handler) ->
 ).
 -spec open_shadow_root(boolean()) -> option(any()).
 open_shadow_root(Open) ->
-    {option, fun(Config) -> _record = Config,
+    {option,
+        fun(Config) ->
             {config,
                 Open,
-                erlang:element(3, _record),
-                erlang:element(4, _record),
-                erlang:element(5, _record),
-                erlang:element(6, _record),
-                erlang:element(7, _record),
-                erlang:element(8, _record),
-                erlang:element(9, _record),
-                erlang:element(10, _record),
-                erlang:element(11, _record)} end}.
+                erlang:element(3, Config),
+                erlang:element(4, Config),
+                erlang:element(5, Config),
+                erlang:element(6, Config),
+                erlang:element(7, Config),
+                erlang:element(8, Config),
+                erlang:element(9, Config),
+                erlang:element(10, Config),
+                erlang:element(11, Config)}
+        end}.
 
 -file("src/lustre/component.gleam", 289).
 ?DOC(
@@ -303,18 +310,20 @@ open_shadow_root(Open) ->
 ).
 -spec adopt_styles(boolean()) -> option(any()).
 adopt_styles(Adopt) ->
-    {option, fun(Config) -> _record = Config,
+    {option,
+        fun(Config) ->
             {config,
-                erlang:element(2, _record),
+                erlang:element(2, Config),
                 Adopt,
-                erlang:element(4, _record),
-                erlang:element(5, _record),
-                erlang:element(6, _record),
-                erlang:element(7, _record),
-                erlang:element(8, _record),
-                erlang:element(9, _record),
-                erlang:element(10, _record),
-                erlang:element(11, _record)} end}.
+                erlang:element(4, Config),
+                erlang:element(5, Config),
+                erlang:element(6, Config),
+                erlang:element(7, Config),
+                erlang:element(8, Config),
+                erlang:element(9, Config),
+                erlang:element(10, Config),
+                erlang:element(11, Config)}
+        end}.
 
 -file("src/lustre/component.gleam", 311).
 ?DOC(
@@ -336,22 +345,24 @@ adopt_styles(Adopt) ->
 ).
 -spec delegates_focus(boolean()) -> option(any()).
 delegates_focus(Delegates) ->
-    {option, fun(Config) -> _record = Config,
+    {option,
+        fun(Config) ->
             {config,
-                erlang:element(2, _record),
-                erlang:element(3, _record),
+                erlang:element(2, Config),
+                erlang:element(3, Config),
                 Delegates,
-                erlang:element(5, _record),
-                erlang:element(6, _record),
-                erlang:element(7, _record),
-                erlang:element(8, _record),
-                erlang:element(9, _record),
-                erlang:element(10, _record),
-                erlang:element(11, _record)} end}.
+                erlang:element(5, Config),
+                erlang:element(6, Config),
+                erlang:element(7, Config),
+                erlang:element(8, Config),
+                erlang:element(9, Config),
+                erlang:element(10, Config),
+                erlang:element(11, Config)}
+        end}.
 
 -file("src/lustre/component.gleam", 330).
 ?DOC(false).
--spec to_server_component_config(config(SGH)) -> lustre@runtime@server@runtime:config(SGH).
+-spec to_server_component_config(config(SEF)) -> lustre@runtime@server@runtime:config(SEF).
 to_server_component_config(Config) ->
     {config,
         erlang:element(2, Config),
@@ -374,9 +385,9 @@ to_server_component_config(Config) ->
     "   https://javascript.info/slots-composition\n"
 ).
 -spec default_slot(
-    list(lustre@vdom@vattr:attribute(SGK)),
-    list(lustre@vdom@vnode:element(SGK))
-) -> lustre@vdom@vnode:element(SGK).
+    list(lustre@vdom@vattr:attribute(SEI)),
+    list(lustre@vdom@vnode:element(SEI))
+) -> lustre@vdom@vnode:element(SEI).
 default_slot(Attributes, Fallback) ->
     lustre@element@html:slot(Attributes, Fallback).
 
@@ -395,9 +406,9 @@ default_slot(Attributes, Fallback) ->
 ).
 -spec named_slot(
     binary(),
-    list(lustre@vdom@vattr:attribute(SGQ)),
-    list(lustre@vdom@vnode:element(SGQ))
-) -> lustre@vdom@vnode:element(SGQ).
+    list(lustre@vdom@vattr:attribute(SEO)),
+    list(lustre@vdom@vnode:element(SEO))
+) -> lustre@vdom@vnode:element(SEO).
 named_slot(Name, Attributes, Fallback) ->
     lustre@element@html:slot(
         [lustre@attribute:attribute(<<"name"/utf8>>, Name) | Attributes],

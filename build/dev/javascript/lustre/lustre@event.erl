@@ -1,5 +1,5 @@
 -module(lustre@event).
--compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch]).
+-compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "src/lustre/event.gleam").
 -export([emit/2, handler/3, on/2, advanced/2, prevent_default/1, stop_propagation/1, debounce/2, throttle/2, on_click/1, on_mouse_down/1, on_mouse_up/1, on_mouse_enter/1, on_mouse_leave/1, on_mouse_over/1, on_mouse_out/1, on_keypress/1, on_keydown/1, on_keyup/1, on_input/1, on_change/1, on_check/1, on_submit/1, on_focus/1, on_blur/1]).
 
@@ -28,7 +28,7 @@ emit(Event, Data) ->
     " Construct a [`Handler`](#Handler) that can be used with [`advanced`](#advanced)\n"
     " to conditionally stop propagation or prevent the default behaviour of an event.\n"
 ).
--spec handler(UMK, boolean(), boolean()) -> lustre@vdom@vattr:handler(UMK).
+-spec handler(UKI, boolean(), boolean()) -> lustre@vdom@vattr:handler(UKI).
 handler(Message, Prevent_default, Stop_propagation) ->
     {handler, Prevent_default, Stop_propagation, Message}.
 
@@ -75,7 +75,7 @@ is_immediate_event(Name) ->
     " > use [`server_component.include`](./server_component.html#include) to state\n"
     " > which properties of the event you need to be sent to the server.\n"
 ).
--spec on(binary(), gleam@dynamic@decode:decoder(UMD)) -> lustre@vdom@vattr:attribute(UMD).
+-spec on(binary(), gleam@dynamic@decode:decoder(UKB)) -> lustre@vdom@vattr:attribute(UKB).
 on(Name, Handler) ->
     lustre@vdom@vattr:event(
         Name,
@@ -109,8 +109,8 @@ on(Name, Handler) ->
 ).
 -spec advanced(
     binary(),
-    gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(UMG))
-) -> lustre@vdom@vattr:attribute(UMG).
+    gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(UKE))
+) -> lustre@vdom@vattr:attribute(UKE).
 advanced(Name, Handler) ->
     lustre@vdom@vattr:event(
         Name,
@@ -131,21 +131,20 @@ advanced(Name, Handler) ->
     " > **Note**: this will override the conditional behaviour of an event handler\n"
     " > created with [`advanced`](#advanced).\n"
 ).
--spec prevent_default(lustre@vdom@vattr:attribute(UMM)) -> lustre@vdom@vattr:attribute(UMM).
+-spec prevent_default(lustre@vdom@vattr:attribute(UKK)) -> lustre@vdom@vattr:attribute(UKK).
 prevent_default(Event) ->
     case Event of
         {event, _, _, _, _, _, _, _, _, _} ->
-            _record = Event,
             {event,
-                erlang:element(2, _record),
-                erlang:element(3, _record),
-                erlang:element(4, _record),
-                erlang:element(5, _record),
+                erlang:element(2, Event),
+                erlang:element(3, Event),
+                erlang:element(4, Event),
+                erlang:element(5, Event),
                 {always, 2},
-                erlang:element(7, _record),
-                erlang:element(8, _record),
-                erlang:element(9, _record),
-                erlang:element(10, _record)};
+                erlang:element(7, Event),
+                erlang:element(8, Event),
+                erlang:element(9, Event),
+                erlang:element(10, Event)};
 
         _ ->
             Event
@@ -159,21 +158,20 @@ prevent_default(Event) ->
     " > **Note**: this will override the conditional behaviour of an event handler\n"
     " > created with [`advanced`](#advanced).\n"
 ).
--spec stop_propagation(lustre@vdom@vattr:attribute(UMP)) -> lustre@vdom@vattr:attribute(UMP).
+-spec stop_propagation(lustre@vdom@vattr:attribute(UKN)) -> lustre@vdom@vattr:attribute(UKN).
 stop_propagation(Event) ->
     case Event of
         {event, _, _, _, _, _, _, _, _, _} ->
-            _record = Event,
             {event,
-                erlang:element(2, _record),
-                erlang:element(3, _record),
-                erlang:element(4, _record),
-                erlang:element(5, _record),
-                erlang:element(6, _record),
+                erlang:element(2, Event),
+                erlang:element(3, Event),
+                erlang:element(4, Event),
+                erlang:element(5, Event),
+                erlang:element(6, Event),
                 {always, 2},
-                erlang:element(8, _record),
-                erlang:element(9, _record),
-                erlang:element(10, _record)};
+                erlang:element(8, Event),
+                erlang:element(9, Event),
+                erlang:element(10, Event)};
 
         _ ->
             Event
@@ -197,21 +195,20 @@ stop_propagation(Event) ->
     " > typical interaction patterns and experiment with different delays to balance\n"
     " > responsiveness and update frequency.\n"
 ).
--spec debounce(lustre@vdom@vattr:attribute(UMS), integer()) -> lustre@vdom@vattr:attribute(UMS).
+-spec debounce(lustre@vdom@vattr:attribute(UKQ), integer()) -> lustre@vdom@vattr:attribute(UKQ).
 debounce(Event, Delay) ->
     case Event of
         {event, _, _, _, _, _, _, _, _, _} ->
-            _record = Event,
             {event,
-                erlang:element(2, _record),
-                erlang:element(3, _record),
-                erlang:element(4, _record),
-                erlang:element(5, _record),
-                erlang:element(6, _record),
-                erlang:element(7, _record),
-                erlang:element(8, _record),
+                erlang:element(2, Event),
+                erlang:element(3, Event),
+                erlang:element(4, Event),
+                erlang:element(5, Event),
+                erlang:element(6, Event),
+                erlang:element(7, Event),
+                erlang:element(8, Event),
                 gleam@int:max(0, Delay),
-                erlang:element(10, _record)};
+                erlang:element(10, Event)};
 
         _ ->
             Event
@@ -235,20 +232,19 @@ debounce(Event, Delay) ->
     " > typical interaction patterns and experiment with different delays to balance\n"
     " > responsiveness and update frequency.\n"
 ).
--spec throttle(lustre@vdom@vattr:attribute(UMV), integer()) -> lustre@vdom@vattr:attribute(UMV).
+-spec throttle(lustre@vdom@vattr:attribute(UKT), integer()) -> lustre@vdom@vattr:attribute(UKT).
 throttle(Event, Delay) ->
     case Event of
         {event, _, _, _, _, _, _, _, _, _} ->
-            _record = Event,
             {event,
-                erlang:element(2, _record),
-                erlang:element(3, _record),
-                erlang:element(4, _record),
-                erlang:element(5, _record),
-                erlang:element(6, _record),
-                erlang:element(7, _record),
-                erlang:element(8, _record),
-                erlang:element(9, _record),
+                erlang:element(2, Event),
+                erlang:element(3, Event),
+                erlang:element(4, Event),
+                erlang:element(5, Event),
+                erlang:element(6, Event),
+                erlang:element(7, Event),
+                erlang:element(8, Event),
+                erlang:element(9, Event),
                 gleam@int:max(0, Delay)};
 
         _ ->
@@ -257,43 +253,43 @@ throttle(Event, Delay) ->
 
 -file("src/lustre/event.gleam", 185).
 ?DOC("\n").
--spec on_click(UMY) -> lustre@vdom@vattr:attribute(UMY).
+-spec on_click(UKW) -> lustre@vdom@vattr:attribute(UKW).
 on_click(Msg) ->
     on(<<"click"/utf8>>, gleam@dynamic@decode:success(Msg)).
 
 -file("src/lustre/event.gleam", 190).
 ?DOC("\n").
--spec on_mouse_down(UNA) -> lustre@vdom@vattr:attribute(UNA).
+-spec on_mouse_down(UKY) -> lustre@vdom@vattr:attribute(UKY).
 on_mouse_down(Msg) ->
     on(<<"mousedown"/utf8>>, gleam@dynamic@decode:success(Msg)).
 
 -file("src/lustre/event.gleam", 195).
 ?DOC("\n").
--spec on_mouse_up(UNC) -> lustre@vdom@vattr:attribute(UNC).
+-spec on_mouse_up(ULA) -> lustre@vdom@vattr:attribute(ULA).
 on_mouse_up(Msg) ->
     on(<<"mouseup"/utf8>>, gleam@dynamic@decode:success(Msg)).
 
 -file("src/lustre/event.gleam", 200).
 ?DOC("\n").
--spec on_mouse_enter(UNE) -> lustre@vdom@vattr:attribute(UNE).
+-spec on_mouse_enter(ULC) -> lustre@vdom@vattr:attribute(ULC).
 on_mouse_enter(Msg) ->
     on(<<"mouseenter"/utf8>>, gleam@dynamic@decode:success(Msg)).
 
 -file("src/lustre/event.gleam", 205).
 ?DOC("\n").
--spec on_mouse_leave(UNG) -> lustre@vdom@vattr:attribute(UNG).
+-spec on_mouse_leave(ULE) -> lustre@vdom@vattr:attribute(ULE).
 on_mouse_leave(Msg) ->
     on(<<"mouseleave"/utf8>>, gleam@dynamic@decode:success(Msg)).
 
 -file("src/lustre/event.gleam", 210).
 ?DOC("\n").
--spec on_mouse_over(UNI) -> lustre@vdom@vattr:attribute(UNI).
+-spec on_mouse_over(ULG) -> lustre@vdom@vattr:attribute(ULG).
 on_mouse_over(Msg) ->
     on(<<"mouseover"/utf8>>, gleam@dynamic@decode:success(Msg)).
 
 -file("src/lustre/event.gleam", 215).
 ?DOC("\n").
--spec on_mouse_out(UNK) -> lustre@vdom@vattr:attribute(UNK).
+-spec on_mouse_out(ULI) -> lustre@vdom@vattr:attribute(ULI).
 on_mouse_out(Msg) ->
     on(<<"mouseout"/utf8>>, gleam@dynamic@decode:success(Msg)).
 
@@ -302,7 +298,7 @@ on_mouse_out(Msg) ->
     " Listens for key presses on an element, and dispatches a message with the\n"
     " current key being pressed.\n"
 ).
--spec on_keypress(fun((binary()) -> UNM)) -> lustre@vdom@vattr:attribute(UNM).
+-spec on_keypress(fun((binary()) -> ULK)) -> lustre@vdom@vattr:attribute(ULK).
 on_keypress(Msg) ->
     on(
         <<"keypress"/utf8>>,
@@ -322,7 +318,7 @@ on_keypress(Msg) ->
     " Listens for key down events on an element, and dispatches a message with the\n"
     " current key being pressed.\n"
 ).
--spec on_keydown(fun((binary()) -> UNO)) -> lustre@vdom@vattr:attribute(UNO).
+-spec on_keydown(fun((binary()) -> ULM)) -> lustre@vdom@vattr:attribute(ULM).
 on_keydown(Msg) ->
     on(
         <<"keydown"/utf8>>,
@@ -342,7 +338,7 @@ on_keydown(Msg) ->
     " Listens for key up events on an element, and dispatches a message with the\n"
     " current key being released.\n"
 ).
--spec on_keyup(fun((binary()) -> UNQ)) -> lustre@vdom@vattr:attribute(UNQ).
+-spec on_keyup(fun((binary()) -> ULO)) -> lustre@vdom@vattr:attribute(ULO).
 on_keyup(Msg) ->
     on(
         <<"keyup"/utf8>>,
@@ -364,7 +360,7 @@ on_keyup(Msg) ->
     " and passes it to the given message function. This is commonly used to\n"
     " implement [controlled inputs](https://github.com/lustre-labs/lustre/blob/main/pages/hints/controlled-vs-uncontrolled-inputs.md).\n"
 ).
--spec on_input(fun((binary()) -> UNS)) -> lustre@vdom@vattr:attribute(UNS).
+-spec on_input(fun((binary()) -> ULQ)) -> lustre@vdom@vattr:attribute(ULQ).
 on_input(Msg) ->
     on(
         <<"input"/utf8>>,
@@ -384,7 +380,7 @@ on_input(Msg) ->
     " and passes it to the given message function. This is commonly used to\n"
     " implement [controlled inputs](https://github.com/lustre-labs/lustre/blob/main/pages/hints/controlled-vs-uncontrolled-inputs.md).\n"
 ).
--spec on_change(fun((binary()) -> UNU)) -> lustre@vdom@vattr:attribute(UNU).
+-spec on_change(fun((binary()) -> ULS)) -> lustre@vdom@vattr:attribute(ULS).
 on_change(Msg) ->
     on(
         <<"change"/utf8>>,
@@ -404,7 +400,7 @@ on_change(Msg) ->
     " the given message function. This is commonly used to implement\n"
     " [controlled inputs](https://github.com/lustre-labs/lustre/blob/main/pages/hints/controlled-vs-uncontrolled-inputs.md).\n"
 ).
--spec on_check(fun((boolean()) -> UNW)) -> lustre@vdom@vattr:attribute(UNW).
+-spec on_check(fun((boolean()) -> ULU)) -> lustre@vdom@vattr:attribute(ULU).
 on_check(Msg) ->
     on(
         <<"change"/utf8>>,
@@ -463,7 +459,7 @@ formdata_decoder() ->
     " the browser's native form submission. In a Lustre app you'll want to handle\n"
     " that yourself as an [`Effect`](./effect.html#Effect).\n"
 ).
--spec on_submit(fun((list({binary(), binary()})) -> UNZ)) -> lustre@vdom@vattr:attribute(UNZ).
+-spec on_submit(fun((list({binary(), binary()})) -> ULX)) -> lustre@vdom@vattr:attribute(ULX).
 on_submit(Msg) ->
     _pipe@2 = on(
         <<"submit"/utf8>>,
@@ -480,11 +476,11 @@ on_submit(Msg) ->
     prevent_default(_pipe@2).
 
 -file("src/lustre/event.gleam", 342).
--spec on_focus(UOD) -> lustre@vdom@vattr:attribute(UOD).
+-spec on_focus(UMB) -> lustre@vdom@vattr:attribute(UMB).
 on_focus(Msg) ->
     on(<<"focus"/utf8>>, gleam@dynamic@decode:success(Msg)).
 
 -file("src/lustre/event.gleam", 346).
--spec on_blur(UOF) -> lustre@vdom@vattr:attribute(UOF).
+-spec on_blur(UMD) -> lustre@vdom@vattr:attribute(UMD).
 on_blur(Msg) ->
     on(<<"blur"/utf8>>, gleam@dynamic@decode:success(Msg)).

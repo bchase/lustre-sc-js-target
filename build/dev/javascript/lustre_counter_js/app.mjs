@@ -36,7 +36,6 @@ export function main() {
 }
 
 export function serve_html() {
-  let _block;
   let _pipe = html(
     toList([$attribute.lang("en")]),
     toList([
@@ -51,13 +50,7 @@ export function serve_html() {
             ]),
           ),
           $html.title(toList([]), "Lustre Server Component Counter"),
-          $html.script(
-            toList([
-              $attribute.type_("module"),
-              $attribute.src("/lustre/runtime.mjs"),
-            ]),
-            "",
-          ),
+          $server_component.script(),
         ]),
       ),
       $html.body(
@@ -67,7 +60,7 @@ export function serve_html() {
               ["max-width", "32rem"],
               ["margin", "3rem auto"],
               ["padding", "1rem"],
-              ["background-color", "#f5f5f5"],
+              ["back,ground-color", "#f5f5f5"],
             ]),
           ),
         ]),
@@ -83,16 +76,14 @@ export function serve_html() {
       ),
     ]),
   );
-  _block = $element.to_document_string(_pipe);
-  let html_content = _block;
-  return html_content;
+  return $element.to_document_string(_pipe);
 }
 
 export function get_runtime_path() {
   return "/node_modules/lustre/priv/static/lustre-server-component.mjs";
 }
 
-export function init_counter_socket() {
+export function init_counter_socket(ws) {
   echo("BEGIN `init_counter_socket`", "src/app.gleam", 86);
   let counter_app = $counter.component();
   echo("SUCCEEDED `counter.component()`", "src/app.gleam", 88);
@@ -108,23 +99,29 @@ export function init_counter_socket() {
       "Pattern match failed, no pattern matched the value.",
       {
         value: $,
-        start: 2687,
-        end: 2761,
-        pattern_start: 2698,
-        pattern_end: 2711
+        start: 2699,
+        end: 2773,
+        pattern_start: 2710,
+        pattern_end: 2723
       }
     )
   }
   let component = $[0];
   echo("SUCCEEDED `lustre.start_server_component`", "src/app.gleam", 91);
   let callback = (client_message) => {
+    echo("!!! CALLBACK ENTERED !!!", "src/app.gleam", 95);
     let _pipe = client_message;
     let _pipe$1 = $server_component.client_message_to_json(_pipe);
     let _pipe$2 = $json.to_string(_pipe$1);
-    return send_to_client(_pipe$2);
+    return ((_capture) => { return send_to_client(ws, _capture); })(_pipe$2);
   };
-  let _pipe = $server_component.register_callback(callback);
+  echo("BUILT CALLBACK", "src/app.gleam", 101);
+  let result = $server_component.register_callback(callback);
+  echo("REGISTERED CALLBACK", "src/app.gleam", 104);
+  echo(result, "src/app.gleam", 105);
+  let _pipe = result;
   $lustre.send(component, _pipe)
+  echo("SENT TO COMPONENT", "src/app.gleam", 109);
   return new CounterSocket(component, true);
 }
 

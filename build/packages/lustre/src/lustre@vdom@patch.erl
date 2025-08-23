@@ -1,5 +1,5 @@
 -module(lustre@vdom@patch).
--compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch]).
+-compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "src/lustre/vdom/patch.gleam").
 -export([new/4, is_empty/1, add_child/2, to_json/1, replace_text/1, replace_inner_html/1, update/2, move/2, remove/1, replace/2, insert/2]).
 -export_type([diff/1, patch/1, change/1]).
@@ -14,28 +14,28 @@
 
 ?MODULEDOC(false).
 
--type diff(QBZ) :: {diff, patch(QBZ), lustre@vdom@events:events(QBZ)}.
+-type diff(QDB) :: {diff, patch(QDB), lustre@vdom@events:events(QDB)}.
 
--type patch(QCA) :: {patch,
+-type patch(QDC) :: {patch,
         integer(),
         integer(),
-        list(change(QCA)),
-        list(patch(QCA))}.
+        list(change(QDC)),
+        list(patch(QDC))}.
 
--type change(QCB) :: {replace_text, integer(), binary()} |
+-type change(QDD) :: {replace_text, integer(), binary()} |
     {replace_inner_html, integer(), binary()} |
     {update,
         integer(),
-        list(lustre@vdom@vattr:attribute(QCB)),
-        list(lustre@vdom@vattr:attribute(QCB))} |
+        list(lustre@vdom@vattr:attribute(QDD)),
+        list(lustre@vdom@vattr:attribute(QDD))} |
     {move, integer(), binary(), integer()} |
-    {replace, integer(), integer(), lustre@vdom@vnode:element(QCB)} |
+    {replace, integer(), integer(), lustre@vdom@vnode:element(QDD)} |
     {remove, integer(), integer()} |
-    {insert, integer(), list(lustre@vdom@vnode:element(QCB)), integer()}.
+    {insert, integer(), list(lustre@vdom@vnode:element(QDD)), integer()}.
 
 -file("src/lustre/vdom/patch.gleam", 73).
 ?DOC(false).
--spec new(integer(), integer(), list(change(QCC)), list(patch(QCC))) -> patch(QCC).
+-spec new(integer(), integer(), list(change(QDE)), list(patch(QDE))) -> patch(QDE).
 new(Index, Removed, Changes, Children) ->
     {patch, Index, Removed, Changes, Children}.
 
@@ -53,18 +53,17 @@ is_empty(Patch) ->
 
 -file("src/lustre/vdom/patch.gleam", 141).
 ?DOC(false).
--spec add_child(patch(QDF), patch(QDF)) -> patch(QDF).
+-spec add_child(patch(QEH), patch(QEH)) -> patch(QEH).
 add_child(Parent, Child) ->
     case is_empty(Child) of
         true ->
             Parent;
 
         false ->
-            _record = Parent,
             {patch,
-                erlang:element(2, _record),
-                erlang:element(3, _record),
-                erlang:element(4, _record),
+                erlang:element(2, Parent),
+                erlang:element(3, Parent),
+                erlang:element(4, Parent),
                 [Child | erlang:element(5, Parent)]}
     end.
 
@@ -254,9 +253,9 @@ replace_inner_html(Inner_html) ->
 -file("src/lustre/vdom/patch.gleam", 96).
 ?DOC(false).
 -spec update(
-    list(lustre@vdom@vattr:attribute(QCM)),
-    list(lustre@vdom@vattr:attribute(QCM))
-) -> change(QCM).
+    list(lustre@vdom@vattr:attribute(QDO)),
+    list(lustre@vdom@vattr:attribute(QDO))
+) -> change(QDO).
 update(Added, Removed) ->
     {update, 2, Added, Removed}.
 
@@ -274,12 +273,12 @@ remove(Index) ->
 
 -file("src/lustre/vdom/patch.gleam", 117).
 ?DOC(false).
--spec replace(integer(), lustre@vdom@vnode:element(QCW)) -> change(QCW).
+-spec replace(integer(), lustre@vdom@vnode:element(QDY)) -> change(QDY).
 replace(Index, With) ->
     {replace, 5, Index, With}.
 
 -file("src/lustre/vdom/patch.gleam", 123).
 ?DOC(false).
--spec insert(list(lustre@vdom@vnode:element(QCZ)), integer()) -> change(QCZ).
+-spec insert(list(lustre@vdom@vnode:element(QEB)), integer()) -> change(QEB).
 insert(Children, Before) ->
     {insert, 6, Children, Before}.

@@ -1,5 +1,5 @@
 -module(lustre@runtime@server@runtime).
--compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch]).
+-compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "src/lustre/runtime/server/runtime.gleam").
 -export([start/4]).
 -export_type([state/2, config/1, message/1]).
@@ -14,52 +14,51 @@
 
 ?MODULEDOC(false).
 
--type state(QWE, QWF) :: {state,
-        gleam@erlang@process:subject(message(QWF)),
-        gleam@erlang@process:selector(message(QWF)),
-        gleam@erlang@process:selector(message(QWF)),
-        QWE,
-        fun((QWE, QWF) -> {QWE, lustre@effect:effect(QWF)}),
-        fun((QWE) -> lustre@vdom@vnode:element(QWF)),
-        config(QWF),
-        lustre@vdom@vnode:element(QWF),
-        lustre@vdom@events:events(QWF),
+-type state(QXG, QXH) :: {state,
+        gleam@erlang@process:subject(message(QXH)),
+        gleam@erlang@process:selector(message(QXH)),
+        gleam@erlang@process:selector(message(QXH)),
+        QXG,
+        fun((QXG, QXH) -> {QXG, lustre@effect:effect(QXH)}),
+        fun((QXG) -> lustre@vdom@vnode:element(QXH)),
+        config(QXH),
+        lustre@vdom@vnode:element(QXH),
+        lustre@vdom@events:events(QXH),
         gleam@dict:dict(binary(), gleam@json:json()),
-        gleam@dict:dict(gleam@erlang@process:subject(lustre@runtime@transport:client_message(QWF)), gleam@erlang@process:monitor()),
-        gleam@set:set(fun((lustre@runtime@transport:client_message(QWF)) -> nil))}.
+        gleam@dict:dict(gleam@erlang@process:subject(lustre@runtime@transport:client_message(QXH)), gleam@erlang@process:monitor()),
+        gleam@set:set(fun((lustre@runtime@transport:client_message(QXH)) -> nil))}.
 
--type config(QWG) :: {config,
+-type config(QXI) :: {config,
         boolean(),
         boolean(),
-        gleam@dict:dict(binary(), fun((binary()) -> {ok, QWG} | {error, nil})),
-        gleam@dict:dict(binary(), gleam@dynamic@decode:decoder(QWG)),
-        gleam@dict:dict(binary(), gleam@dynamic@decode:decoder(QWG))}.
+        gleam@dict:dict(binary(), fun((binary()) -> {ok, QXI} | {error, nil})),
+        gleam@dict:dict(binary(), gleam@dynamic@decode:decoder(QXI)),
+        gleam@dict:dict(binary(), gleam@dynamic@decode:decoder(QXI))}.
 
--type message(QWH) :: {client_dispatched_message,
+-type message(QXJ) :: {client_dispatched_message,
         lustre@runtime@transport:server_message()} |
     {client_registered_subject,
-        gleam@erlang@process:subject(lustre@runtime@transport:client_message(QWH))} |
+        gleam@erlang@process:subject(lustre@runtime@transport:client_message(QXJ))} |
     {client_deregistered_subject,
-        gleam@erlang@process:subject(lustre@runtime@transport:client_message(QWH))} |
+        gleam@erlang@process:subject(lustre@runtime@transport:client_message(QXJ))} |
     {client_registered_callback,
-        fun((lustre@runtime@transport:client_message(QWH)) -> nil)} |
+        fun((lustre@runtime@transport:client_message(QXJ)) -> nil)} |
     {client_deregistered_callback,
-        fun((lustre@runtime@transport:client_message(QWH)) -> nil)} |
-    {effect_added_selector, gleam@erlang@process:selector(message(QWH))} |
-    {effect_dispatched_message, QWH} |
+        fun((lustre@runtime@transport:client_message(QXJ)) -> nil)} |
+    {effect_added_selector, gleam@erlang@process:selector(message(QXJ))} |
+    {effect_dispatched_message, QXJ} |
     {effect_emit_event, binary(), gleam@json:json()} |
     {effect_provided_value, binary(), gleam@json:json()} |
     {monitor_reported_down, gleam@erlang@process:monitor()} |
-    {self_dispatched_messages, list(QWH), lustre@effect:effect(QWH)} |
     system_requested_shutdown.
 
--file("src/lustre/runtime/server/runtime.gleam", 348).
+-file("src/lustre/runtime/server/runtime.gleam", 328).
 ?DOC(false).
 -spec handle_attribute_change(
-    gleam@dict:dict(binary(), fun((binary()) -> {ok, QXL} | {error, nil})),
+    gleam@dict:dict(binary(), fun((binary()) -> {ok, QYN} | {error, nil})),
     binary(),
     binary()
-) -> {ok, QXL} | {error, nil}.
+) -> {ok, QYN} | {error, nil}.
 handle_attribute_change(Attributes, Name, Value) ->
     case gleam_stdlib:map_get(Attributes, Name) of
         {error, _} ->
@@ -69,13 +68,13 @@ handle_attribute_change(Attributes, Name, Value) ->
             Handler(Value)
     end.
 
--file("src/lustre/runtime/server/runtime.gleam", 359).
+-file("src/lustre/runtime/server/runtime.gleam", 339).
 ?DOC(false).
 -spec handle_property_change(
-    gleam@dict:dict(binary(), gleam@dynamic@decode:decoder(QXS)),
+    gleam@dict:dict(binary(), gleam@dynamic@decode:decoder(QYU)),
     binary(),
     gleam@dynamic:dynamic_()
-) -> {ok, QXS} | {error, nil}.
+) -> {ok, QYU} | {error, nil}.
 handle_property_change(Properties, Name, Value) ->
     case gleam_stdlib:map_get(Properties, Name) of
         {error, _} ->
@@ -86,11 +85,11 @@ handle_property_change(Properties, Name, Value) ->
             gleam@result:replace_error(_pipe, nil)
     end.
 
--file("src/lustre/runtime/server/runtime.gleam", 371).
+-file("src/lustre/runtime/server/runtime.gleam", 351).
 ?DOC(false).
 -spec handle_effect(
-    gleam@erlang@process:subject(message(QXY)),
-    lustre@effect:effect(QXY)
+    gleam@erlang@process:subject(message(QZA)),
+    lustre@effect:effect(QZA)
 ) -> nil.
 handle_effect(Self, Effect) ->
     Send = fun(_capture) -> gleam@erlang@process:send(Self, _capture) end,
@@ -107,12 +106,12 @@ handle_effect(Self, Effect) ->
     Internals = fun() -> gleam@dynamic:nil() end,
     lustre@effect:perform(Effect, Dispatch, Emit, Select, Internals, Provide).
 
--file("src/lustre/runtime/server/runtime.gleam", 280).
+-file("src/lustre/runtime/server/runtime.gleam", 260).
 ?DOC(false).
 -spec handle_client_message(
-    state(QXF, QXG),
+    state(QYH, QYI),
     lustre@runtime@transport:server_message()
-) -> state(QXF, QXG).
+) -> state(QYH, QYI).
 handle_client_message(State, Message) ->
     case Message of
         {batch, _, Messages} ->
@@ -134,20 +133,19 @@ handle_client_message(State, Message) ->
                     ),
                     Vdom = (erlang:element(7, State))(Model),
                     handle_effect(erlang:element(2, State), Effect),
-                    _record = State,
                     {state,
-                        erlang:element(2, _record),
-                        erlang:element(3, _record),
-                        erlang:element(4, _record),
+                        erlang:element(2, State),
+                        erlang:element(3, State),
+                        erlang:element(4, State),
                         Model,
-                        erlang:element(6, _record),
-                        erlang:element(7, _record),
-                        erlang:element(8, _record),
+                        erlang:element(6, State),
+                        erlang:element(7, State),
+                        erlang:element(8, State),
                         Vdom,
-                        erlang:element(10, _record),
-                        erlang:element(11, _record),
-                        erlang:element(12, _record),
-                        erlang:element(13, _record)}
+                        erlang:element(10, State),
+                        erlang:element(11, State),
+                        erlang:element(12, State),
+                        erlang:element(13, State)}
             end;
 
         {property_changed, _, Name@1, Value@1} ->
@@ -166,20 +164,19 @@ handle_client_message(State, Message) ->
                     ),
                     Vdom@1 = (erlang:element(7, State))(Model@1),
                     handle_effect(erlang:element(2, State), Effect@1),
-                    _record@1 = State,
                     {state,
-                        erlang:element(2, _record@1),
-                        erlang:element(3, _record@1),
-                        erlang:element(4, _record@1),
+                        erlang:element(2, State),
+                        erlang:element(3, State),
+                        erlang:element(4, State),
                         Model@1,
-                        erlang:element(6, _record@1),
-                        erlang:element(7, _record@1),
-                        erlang:element(8, _record@1),
+                        erlang:element(6, State),
+                        erlang:element(7, State),
+                        erlang:element(8, State),
                         Vdom@1,
-                        erlang:element(10, _record@1),
-                        erlang:element(11, _record@1),
-                        erlang:element(12, _record@1),
-                        erlang:element(13, _record@1)}
+                        erlang:element(10, State),
+                        erlang:element(11, State),
+                        erlang:element(12, State),
+                        erlang:element(13, State)}
             end;
 
         {event_fired, _, Path, Name@2, Event} ->
@@ -190,20 +187,19 @@ handle_client_message(State, Message) ->
                 Event
             ) of
                 {Events, {error, _}} ->
-                    _record@2 = State,
                     {state,
-                        erlang:element(2, _record@2),
-                        erlang:element(3, _record@2),
-                        erlang:element(4, _record@2),
-                        erlang:element(5, _record@2),
-                        erlang:element(6, _record@2),
-                        erlang:element(7, _record@2),
-                        erlang:element(8, _record@2),
-                        erlang:element(9, _record@2),
+                        erlang:element(2, State),
+                        erlang:element(3, State),
+                        erlang:element(4, State),
+                        erlang:element(5, State),
+                        erlang:element(6, State),
+                        erlang:element(7, State),
+                        erlang:element(8, State),
+                        erlang:element(9, State),
                         Events,
-                        erlang:element(11, _record@2),
-                        erlang:element(12, _record@2),
-                        erlang:element(13, _record@2)};
+                        erlang:element(11, State),
+                        erlang:element(12, State),
+                        erlang:element(13, State)};
 
                 {Events@1, {ok, Handler}} ->
                     {Model@2, Effect@2} = (erlang:element(6, State))(
@@ -212,20 +208,19 @@ handle_client_message(State, Message) ->
                     ),
                     Vdom@2 = (erlang:element(7, State))(Model@2),
                     handle_effect(erlang:element(2, State), Effect@2),
-                    _record@3 = State,
                     {state,
-                        erlang:element(2, _record@3),
-                        erlang:element(3, _record@3),
-                        erlang:element(4, _record@3),
+                        erlang:element(2, State),
+                        erlang:element(3, State),
+                        erlang:element(4, State),
                         Model@2,
-                        erlang:element(6, _record@3),
-                        erlang:element(7, _record@3),
-                        erlang:element(8, _record@3),
+                        erlang:element(6, State),
+                        erlang:element(7, State),
+                        erlang:element(8, State),
                         Vdom@2,
                         Events@1,
-                        erlang:element(11, _record@3),
-                        erlang:element(12, _record@3),
-                        erlang:element(13, _record@3)}
+                        erlang:element(11, State),
+                        erlang:element(12, State),
+                        erlang:element(13, State)}
             end;
 
         {context_provided, _, Key, Value@2} ->
@@ -248,30 +243,29 @@ handle_client_message(State, Message) ->
                             ),
                             Vdom@3 = (erlang:element(7, State))(Model@3),
                             handle_effect(erlang:element(2, State), Effect@3),
-                            _record@4 = State,
                             {state,
-                                erlang:element(2, _record@4),
-                                erlang:element(3, _record@4),
-                                erlang:element(4, _record@4),
+                                erlang:element(2, State),
+                                erlang:element(3, State),
+                                erlang:element(4, State),
                                 Model@3,
-                                erlang:element(6, _record@4),
-                                erlang:element(7, _record@4),
-                                erlang:element(8, _record@4),
+                                erlang:element(6, State),
+                                erlang:element(7, State),
+                                erlang:element(8, State),
                                 Vdom@3,
-                                erlang:element(10, _record@4),
-                                erlang:element(11, _record@4),
-                                erlang:element(12, _record@4),
-                                erlang:element(13, _record@4)}
+                                erlang:element(10, State),
+                                erlang:element(11, State),
+                                erlang:element(12, State),
+                                erlang:element(13, State)}
                     end
             end
     end.
 
--file("src/lustre/runtime/server/runtime.gleam", 390).
+-file("src/lustre/runtime/server/runtime.gleam", 370).
 ?DOC(false).
 -spec broadcast(
-    gleam@dict:dict(gleam@erlang@process:subject(lustre@runtime@transport:client_message(QYC)), gleam@erlang@process:monitor()),
-    gleam@set:set(fun((lustre@runtime@transport:client_message(QYC)) -> nil)),
-    lustre@runtime@transport:client_message(QYC)
+    gleam@dict:dict(gleam@erlang@process:subject(lustre@runtime@transport:client_message(QZE)), gleam@erlang@process:monitor()),
+    gleam@set:set(fun((lustre@runtime@transport:client_message(QZE)) -> nil)),
+    lustre@runtime@transport:client_message(QZE)
 ) -> nil.
 broadcast(Clients, Callbacks, Message) ->
     gleam@dict:each(
@@ -280,9 +274,9 @@ broadcast(Clients, Callbacks, Message) ->
     ),
     gleam@set:each(Callbacks, fun(Callback) -> Callback(Message) end).
 
--file("src/lustre/runtime/server/runtime.gleam", 129).
+-file("src/lustre/runtime/server/runtime.gleam", 127).
 ?DOC(false).
--spec loop(state(QWV, QWW), message(QWW)) -> gleam@otp@actor:next(state(QWV, QWW), message(QWW)).
+-spec loop(state(QXX, QXY), message(QXY)) -> gleam@otp@actor:next(state(QXX, QXY), message(QXY)).
 loop(State, Message) ->
     case Message of
         {client_dispatched_message, Message@1} ->
@@ -298,22 +292,19 @@ loop(State, Message) ->
                 lustre@runtime@transport:reconcile(Patch)
             ),
             gleam@otp@actor:continue(
-                begin
-                    _record = Next,
-                    {state,
-                        erlang:element(2, _record),
-                        erlang:element(3, _record),
-                        erlang:element(4, _record),
-                        erlang:element(5, _record),
-                        erlang:element(6, _record),
-                        erlang:element(7, _record),
-                        erlang:element(8, _record),
-                        erlang:element(9, _record),
-                        Events,
-                        erlang:element(11, _record),
-                        erlang:element(12, _record),
-                        erlang:element(13, _record)}
-                end
+                {state,
+                    erlang:element(2, Next),
+                    erlang:element(3, Next),
+                    erlang:element(4, Next),
+                    erlang:element(5, Next),
+                    erlang:element(6, Next),
+                    erlang:element(7, Next),
+                    erlang:element(8, Next),
+                    erlang:element(9, Next),
+                    Events,
+                    erlang:element(11, Next),
+                    erlang:element(12, Next),
+                    erlang:element(13, Next)}
             );
 
         {client_registered_subject, Client} ->
@@ -361,22 +352,19 @@ loop(State, Message) ->
                                 )
                             ),
                             gleam@otp@actor:continue(
-                                begin
-                                    _record@1 = State,
-                                    {state,
-                                        erlang:element(2, _record@1),
-                                        erlang:element(3, _record@1),
-                                        erlang:element(4, _record@1),
-                                        erlang:element(5, _record@1),
-                                        erlang:element(6, _record@1),
-                                        erlang:element(7, _record@1),
-                                        erlang:element(8, _record@1),
-                                        erlang:element(9, _record@1),
-                                        erlang:element(10, _record@1),
-                                        erlang:element(11, _record@1),
-                                        Subscribers,
-                                        erlang:element(13, _record@1)}
-                                end
+                                {state,
+                                    erlang:element(2, State),
+                                    erlang:element(3, State),
+                                    erlang:element(4, State),
+                                    erlang:element(5, State),
+                                    erlang:element(6, State),
+                                    erlang:element(7, State),
+                                    erlang:element(8, State),
+                                    erlang:element(9, State),
+                                    erlang:element(10, State),
+                                    erlang:element(11, State),
+                                    Subscribers,
+                                    erlang:element(13, State)}
                             )
                     end
             end;
@@ -387,22 +375,19 @@ loop(State, Message) ->
                 Client@1
             ),
             gleam@otp@actor:continue(
-                begin
-                    _record@2 = State,
-                    {state,
-                        erlang:element(2, _record@2),
-                        erlang:element(3, _record@2),
-                        erlang:element(4, _record@2),
-                        erlang:element(5, _record@2),
-                        erlang:element(6, _record@2),
-                        erlang:element(7, _record@2),
-                        erlang:element(8, _record@2),
-                        erlang:element(9, _record@2),
-                        erlang:element(10, _record@2),
-                        erlang:element(11, _record@2),
-                        Subscribers@1,
-                        erlang:element(13, _record@2)}
-                end
+                {state,
+                    erlang:element(2, State),
+                    erlang:element(3, State),
+                    erlang:element(4, State),
+                    erlang:element(5, State),
+                    erlang:element(6, State),
+                    erlang:element(7, State),
+                    erlang:element(8, State),
+                    erlang:element(9, State),
+                    erlang:element(10, State),
+                    erlang:element(11, State),
+                    Subscribers@1,
+                    erlang:element(13, State)}
             );
 
         {client_registered_callback, Callback} ->
@@ -433,22 +418,19 @@ loop(State, Message) ->
                         )
                     ),
                     gleam@otp@actor:continue(
-                        begin
-                            _record@3 = State,
-                            {state,
-                                erlang:element(2, _record@3),
-                                erlang:element(3, _record@3),
-                                erlang:element(4, _record@3),
-                                erlang:element(5, _record@3),
-                                erlang:element(6, _record@3),
-                                erlang:element(7, _record@3),
-                                erlang:element(8, _record@3),
-                                erlang:element(9, _record@3),
-                                erlang:element(10, _record@3),
-                                erlang:element(11, _record@3),
-                                erlang:element(12, _record@3),
-                                Callbacks}
-                        end
+                        {state,
+                            erlang:element(2, State),
+                            erlang:element(3, State),
+                            erlang:element(4, State),
+                            erlang:element(5, State),
+                            erlang:element(6, State),
+                            erlang:element(7, State),
+                            erlang:element(8, State),
+                            erlang:element(9, State),
+                            erlang:element(10, State),
+                            erlang:element(11, State),
+                            erlang:element(12, State),
+                            Callbacks}
                     )
             end;
 
@@ -463,22 +445,19 @@ loop(State, Message) ->
                         Callback@1
                     ),
                     gleam@otp@actor:continue(
-                        begin
-                            _record@4 = State,
-                            {state,
-                                erlang:element(2, _record@4),
-                                erlang:element(3, _record@4),
-                                erlang:element(4, _record@4),
-                                erlang:element(5, _record@4),
-                                erlang:element(6, _record@4),
-                                erlang:element(7, _record@4),
-                                erlang:element(8, _record@4),
-                                erlang:element(9, _record@4),
-                                erlang:element(10, _record@4),
-                                erlang:element(11, _record@4),
-                                erlang:element(12, _record@4),
-                                Callbacks@1}
-                        end
+                        {state,
+                            erlang:element(2, State),
+                            erlang:element(3, State),
+                            erlang:element(4, State),
+                            erlang:element(5, State),
+                            erlang:element(6, State),
+                            erlang:element(7, State),
+                            erlang:element(8, State),
+                            erlang:element(9, State),
+                            erlang:element(10, State),
+                            erlang:element(11, State),
+                            erlang:element(12, State),
+                            Callbacks@1}
                     )
             end;
 
@@ -492,22 +471,19 @@ loop(State, Message) ->
                 Selector
             ),
             _pipe = gleam@otp@actor:continue(
-                begin
-                    _record@5 = State,
-                    {state,
-                        erlang:element(2, _record@5),
-                        Selector@1,
-                        Base_selector,
-                        erlang:element(5, _record@5),
-                        erlang:element(6, _record@5),
-                        erlang:element(7, _record@5),
-                        erlang:element(8, _record@5),
-                        erlang:element(9, _record@5),
-                        erlang:element(10, _record@5),
-                        erlang:element(11, _record@5),
-                        erlang:element(12, _record@5),
-                        erlang:element(13, _record@5)}
-                end
+                {state,
+                    erlang:element(2, State),
+                    Selector@1,
+                    Base_selector,
+                    erlang:element(5, State),
+                    erlang:element(6, State),
+                    erlang:element(7, State),
+                    erlang:element(8, State),
+                    erlang:element(9, State),
+                    erlang:element(10, State),
+                    erlang:element(11, State),
+                    erlang:element(12, State),
+                    erlang:element(13, State)}
             ),
             gleam@otp@actor:with_selector(_pipe, Selector@1);
 
@@ -529,22 +505,19 @@ loop(State, Message) ->
                 lustre@runtime@transport:reconcile(Patch@1)
             ),
             gleam@otp@actor:continue(
-                begin
-                    _record@6 = State,
-                    {state,
-                        erlang:element(2, _record@6),
-                        erlang:element(3, _record@6),
-                        erlang:element(4, _record@6),
-                        Model,
-                        erlang:element(6, _record@6),
-                        erlang:element(7, _record@6),
-                        erlang:element(8, _record@6),
-                        Vdom,
-                        Events@1,
-                        erlang:element(11, _record@6),
-                        erlang:element(12, _record@6),
-                        erlang:element(13, _record@6)}
-                end
+                {state,
+                    erlang:element(2, State),
+                    erlang:element(3, State),
+                    erlang:element(4, State),
+                    Model,
+                    erlang:element(6, State),
+                    erlang:element(7, State),
+                    erlang:element(8, State),
+                    Vdom,
+                    Events@1,
+                    erlang:element(11, State),
+                    erlang:element(12, State),
+                    erlang:element(13, State)}
             );
 
         {effect_emit_event, Name, Data} ->
@@ -563,22 +536,19 @@ loop(State, Message) ->
                 lustre@runtime@transport:provide(Key, Value)
             ),
             gleam@otp@actor:continue(
-                begin
-                    _record@7 = State,
-                    {state,
-                        erlang:element(2, _record@7),
-                        erlang:element(3, _record@7),
-                        erlang:element(4, _record@7),
-                        erlang:element(5, _record@7),
-                        erlang:element(6, _record@7),
-                        erlang:element(7, _record@7),
-                        erlang:element(8, _record@7),
-                        erlang:element(9, _record@7),
-                        erlang:element(10, _record@7),
-                        Providers,
-                        erlang:element(12, _record@7),
-                        erlang:element(13, _record@7)}
-                end
+                {state,
+                    erlang:element(2, State),
+                    erlang:element(3, State),
+                    erlang:element(4, State),
+                    erlang:element(5, State),
+                    erlang:element(6, State),
+                    erlang:element(7, State),
+                    erlang:element(8, State),
+                    erlang:element(9, State),
+                    erlang:element(10, State),
+                    Providers,
+                    erlang:element(12, State),
+                    erlang:element(13, State)}
             );
 
         {monitor_reported_down, Monitor@1} ->
@@ -587,79 +557,20 @@ loop(State, Message) ->
                 fun(_, M) -> M /= Monitor@1 end
             ),
             gleam@otp@actor:continue(
-                begin
-                    _record@8 = State,
-                    {state,
-                        erlang:element(2, _record@8),
-                        erlang:element(3, _record@8),
-                        erlang:element(4, _record@8),
-                        erlang:element(5, _record@8),
-                        erlang:element(6, _record@8),
-                        erlang:element(7, _record@8),
-                        erlang:element(8, _record@8),
-                        erlang:element(9, _record@8),
-                        erlang:element(10, _record@8),
-                        erlang:element(11, _record@8),
-                        Subscribers@2,
-                        erlang:element(13, _record@8)}
-                end
-            );
-
-        {self_dispatched_messages, [], Effect@1} ->
-            Vdom@1 = (erlang:element(7, State))(erlang:element(5, State)),
-            {diff, Patch@2, Events@2} = lustre@vdom@diff:diff(
-                erlang:element(10, State),
-                erlang:element(9, State),
-                Vdom@1
-            ),
-            handle_effect(erlang:element(2, State), Effect@1),
-            broadcast(
-                erlang:element(12, State),
-                erlang:element(13, State),
-                lustre@runtime@transport:reconcile(Patch@2)
-            ),
-            gleam@otp@actor:continue(
-                begin
-                    _record@9 = State,
-                    {state,
-                        erlang:element(2, _record@9),
-                        erlang:element(3, _record@9),
-                        erlang:element(4, _record@9),
-                        erlang:element(5, _record@9),
-                        erlang:element(6, _record@9),
-                        erlang:element(7, _record@9),
-                        erlang:element(8, _record@9),
-                        Vdom@1,
-                        Events@2,
-                        erlang:element(11, _record@9),
-                        erlang:element(12, _record@9),
-                        erlang:element(13, _record@9)}
-                end
-            );
-
-        {self_dispatched_messages, [Message@3 | Messages], Effect@2} ->
-            {Model@1, More_effects} = (erlang:element(6, State))(
-                erlang:element(5, State),
-                Message@3
-            ),
-            Effect@3 = lustre@effect:batch([Effect@2, More_effects]),
-            State@1 = begin
-                _record@10 = State,
                 {state,
-                    erlang:element(2, _record@10),
-                    erlang:element(3, _record@10),
-                    erlang:element(4, _record@10),
-                    Model@1,
-                    erlang:element(6, _record@10),
-                    erlang:element(7, _record@10),
-                    erlang:element(8, _record@10),
-                    erlang:element(9, _record@10),
-                    erlang:element(10, _record@10),
-                    erlang:element(11, _record@10),
-                    erlang:element(12, _record@10),
-                    erlang:element(13, _record@10)}
-            end,
-            loop(State@1, {self_dispatched_messages, Messages, Effect@3});
+                    erlang:element(2, State),
+                    erlang:element(3, State),
+                    erlang:element(4, State),
+                    erlang:element(5, State),
+                    erlang:element(6, State),
+                    erlang:element(7, State),
+                    erlang:element(8, State),
+                    erlang:element(9, State),
+                    erlang:element(10, State),
+                    erlang:element(11, State),
+                    Subscribers@2,
+                    erlang:element(13, State)}
+            );
 
         system_requested_shutdown ->
             gleam@dict:each(
@@ -674,11 +585,11 @@ loop(State, Message) ->
 -file("src/lustre/runtime/server/runtime.gleam", 55).
 ?DOC(false).
 -spec start(
-    {QWL, lustre@effect:effect(QWM)},
-    fun((QWL, QWM) -> {QWL, lustre@effect:effect(QWM)}),
-    fun((QWL) -> lustre@vdom@vnode:element(QWM)),
-    config(QWM)
-) -> {ok, gleam@erlang@process:subject(message(QWM))} |
+    {QXN, lustre@effect:effect(QXO)},
+    fun((QXN, QXO) -> {QXN, lustre@effect:effect(QXO)}),
+    fun((QXN) -> lustre@vdom@vnode:element(QXO)),
+    config(QXO)
+) -> {ok, gleam@erlang@process:subject(message(QXO))} |
     {error, gleam@otp@actor:start_error()}.
 start(Init, Update, View, Config) ->
     Result = begin

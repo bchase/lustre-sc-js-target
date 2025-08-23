@@ -1,5 +1,5 @@
 -module(lustre@dev@query).
--compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch]).
+-compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "src/lustre/dev/query.gleam").
 -export([element/1, child/2, descendant/2, 'and'/2, tag/1, namespaced/2, attribute/2, class/1, style/2, id/1, data/2, test_id/1, aria/2, text/1, matches/2, to_readable_string/1, find_all/2, find_path/4, find/2, has/2]).
 -export_type(['query'/0, selector/0]).
@@ -796,11 +796,11 @@ matches(Element, Selector) ->
 
 -file("src/lustre/dev/query.gleam", 349).
 -spec find_matching_in_list(
-    list(lustre@vdom@vnode:element(SWE)),
+    list(lustre@vdom@vnode:element(SUC)),
     selector(),
     lustre@vdom@path:path(),
     integer()
-) -> {ok, {lustre@vdom@vnode:element(SWE), lustre@vdom@path:path()}} |
+) -> {ok, {lustre@vdom@vnode:element(SUC), lustre@vdom@path:path()}} |
     {error, nil}.
 find_matching_in_list(Elements, Selector, Path, Index) ->
     case Elements of
@@ -833,10 +833,10 @@ find_matching_in_list(Elements, Selector, Path, Index) ->
 
 -file("src/lustre/dev/query.gleam", 336).
 -spec find_direct_child(
-    lustre@vdom@vnode:element(SVZ),
+    lustre@vdom@vnode:element(STX),
     selector(),
     lustre@vdom@path:path()
-) -> {ok, {lustre@vdom@vnode:element(SVZ), lustre@vdom@path:path()}} |
+) -> {ok, {lustre@vdom@vnode:element(STX), lustre@vdom@path:path()}} |
     {error, nil}.
 find_direct_child(Parent, Selector, Path) ->
     case Parent of
@@ -855,9 +855,9 @@ find_direct_child(Parent, Selector, Path) ->
 
 -file("src/lustre/dev/query.gleam", 479).
 -spec find_all_matching_in_list(
-    list(lustre@vdom@vnode:element(SXM)),
+    list(lustre@vdom@vnode:element(SVK)),
     selector()
-) -> list(lustre@vdom@vnode:element(SXM)).
+) -> list(lustre@vdom@vnode:element(SVK)).
 find_all_matching_in_list(Elements, Selector) ->
     case Elements of
         [] ->
@@ -874,7 +874,7 @@ find_all_matching_in_list(Elements, Selector) ->
     end.
 
 -file("src/lustre/dev/query.gleam", 468).
--spec find_all_direct_children(lustre@vdom@vnode:element(SXI), selector()) -> list(lustre@vdom@vnode:element(SXI)).
+-spec find_all_direct_children(lustre@vdom@vnode:element(SVG), selector()) -> list(lustre@vdom@vnode:element(SVG)).
 find_all_direct_children(Parent, Selector) ->
     case Parent of
         {element, _, _, _, _, _, _, Children, _, _, _} ->
@@ -1095,7 +1095,7 @@ to_readable_string(Query) ->
     end.
 
 -file("src/lustre/dev/query.gleam", 453).
--spec find_all_in_list(list(lustre@vdom@vnode:element(SXD)), 'query'()) -> list(lustre@vdom@vnode:element(SXD)).
+-spec find_all_in_list(list(lustre@vdom@vnode:element(SVB)), 'query'()) -> list(lustre@vdom@vnode:element(SVB)).
 find_all_in_list(Elements, Query) ->
     case Elements of
         [] ->
@@ -1112,7 +1112,7 @@ find_all_in_list(Elements, Query) ->
     " Like [`find`](#find) but returns every element in the view that matches the\n"
     " given query.\n"
 ).
--spec find_all(lustre@vdom@vnode:element(SWV), 'query'()) -> list(lustre@vdom@vnode:element(SWV)).
+-spec find_all(lustre@vdom@vnode:element(SUT), 'query'()) -> list(lustre@vdom@vnode:element(SUT)).
 find_all(Root, Query) ->
     case Query of
         {find_element, Selector} ->
@@ -1146,7 +1146,7 @@ find_all(Root, Query) ->
     end.
 
 -file("src/lustre/dev/query.gleam", 441).
--spec find_all_in_children(lustre@vdom@vnode:element(SWZ), 'query'()) -> list(lustre@vdom@vnode:element(SWZ)).
+-spec find_all_in_children(lustre@vdom@vnode:element(SUX), 'query'()) -> list(lustre@vdom@vnode:element(SUX)).
 find_all_in_children(Element, Query) ->
     case Element of
         {element, _, _, _, _, _, _, Children, _, _, _} ->
@@ -1164,9 +1164,9 @@ find_all_in_children(Element, Query) ->
 
 -file("src/lustre/dev/query.gleam", 509).
 -spec find_all_descendants_in_list(
-    list(lustre@vdom@vnode:element(SXV)),
+    list(lustre@vdom@vnode:element(SVT)),
     selector()
-) -> list(lustre@vdom@vnode:element(SXV)).
+) -> list(lustre@vdom@vnode:element(SVT)).
 find_all_descendants_in_list(Elements, Selector) ->
     case Elements of
         [] ->
@@ -1179,7 +1179,7 @@ find_all_descendants_in_list(Elements, Selector) ->
     end.
 
 -file("src/lustre/dev/query.gleam", 493).
--spec find_all_descendants(lustre@vdom@vnode:element(SXR), selector()) -> list(lustre@vdom@vnode:element(SXR)).
+-spec find_all_descendants(lustre@vdom@vnode:element(SVP), selector()) -> list(lustre@vdom@vnode:element(SVP)).
 find_all_descendants(Parent, Selector) ->
     Direct_matches = find_all_direct_children(Parent, Selector),
     Descendant_matches = case Parent of
@@ -1199,11 +1199,11 @@ find_all_descendants(Parent, Selector) ->
 
 -file("src/lustre/dev/query.gleam", 318).
 -spec find_in_list(
-    list(lustre@vdom@vnode:element(SVT)),
+    list(lustre@vdom@vnode:element(STR)),
     'query'(),
     lustre@vdom@path:path(),
     integer()
-) -> {ok, {lustre@vdom@vnode:element(SVT), lustre@vdom@path:path()}} |
+) -> {ok, {lustre@vdom@vnode:element(STR), lustre@vdom@path:path()}} |
     {error, nil}.
 find_in_list(Elements, Query, Path, Index) ->
     case Elements of
@@ -1223,11 +1223,11 @@ find_in_list(Elements, Query, Path, Index) ->
 -file("src/lustre/dev/query.gleam", 277).
 ?DOC(false).
 -spec find_path(
-    lustre@vdom@vnode:element(SVJ),
+    lustre@vdom@vnode:element(STH),
     'query'(),
     integer(),
     lustre@vdom@path:path()
-) -> {ok, {lustre@vdom@vnode:element(SVJ), lustre@vdom@path:path()}} |
+) -> {ok, {lustre@vdom@vnode:element(STH), lustre@vdom@path:path()}} |
     {error, nil}.
 find_path(Root, Query, Index, Path) ->
     case Query of
@@ -1270,11 +1270,11 @@ find_path(Root, Query, Index, Path) ->
 
 -file("src/lustre/dev/query.gleam", 304).
 -spec find_in_children(
-    lustre@vdom@vnode:element(SVO),
+    lustre@vdom@vnode:element(STM),
     'query'(),
     integer(),
     lustre@vdom@path:path()
-) -> {ok, {lustre@vdom@vnode:element(SVO), lustre@vdom@path:path()}} |
+) -> {ok, {lustre@vdom@vnode:element(STM), lustre@vdom@path:path()}} |
     {error, nil}.
 find_in_children(Element, Query, Index, Path) ->
     case Element of
@@ -1321,8 +1321,8 @@ find_in_children(Element, Query, Index, Path) ->
     " This is useful for tests when combined with [`element.to_readable_string`](../element.html#to_readable_string),\n"
     " allowing you to render large views but take more precise snapshots.\n"
 ).
--spec find(lustre@vdom@vnode:element(SVE), 'query'()) -> {ok,
-        lustre@vdom@vnode:element(SVE)} |
+-spec find(lustre@vdom@vnode:element(STC), 'query'()) -> {ok,
+        lustre@vdom@vnode:element(STC)} |
     {error, nil}.
 find(Root, Query) ->
     case find_path(Root, Query, 0, root) of
@@ -1350,11 +1350,11 @@ has(Element, Selector) ->
 
 -file("src/lustre/dev/query.gleam", 391).
 -spec find_descendant_in_list(
-    list(lustre@vdom@vnode:element(SWP)),
+    list(lustre@vdom@vnode:element(SUN)),
     selector(),
     lustre@vdom@path:path(),
     integer()
-) -> {ok, {lustre@vdom@vnode:element(SWP), lustre@vdom@path:path()}} |
+) -> {ok, {lustre@vdom@vnode:element(SUN), lustre@vdom@path:path()}} |
     {error, nil}.
 find_descendant_in_list(Elements, Selector, Path, Index) ->
     case Elements of
@@ -1395,10 +1395,10 @@ find_descendant_in_list(Elements, Selector, Path, Index) ->
 
 -file("src/lustre/dev/query.gleam", 374).
 -spec find_descendant(
-    lustre@vdom@vnode:element(SWK),
+    lustre@vdom@vnode:element(SUI),
     selector(),
     lustre@vdom@path:path()
-) -> {ok, {lustre@vdom@vnode:element(SWK), lustre@vdom@path:path()}} |
+) -> {ok, {lustre@vdom@vnode:element(SUI), lustre@vdom@path:path()}} |
     {error, nil}.
 find_descendant(Parent, Selector, Path) ->
     case find_direct_child(Parent, Selector, Path) of

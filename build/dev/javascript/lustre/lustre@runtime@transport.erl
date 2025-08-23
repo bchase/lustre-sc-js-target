@@ -1,5 +1,5 @@
 -module(lustre@runtime@transport).
--compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch]).
+-compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "src/lustre/runtime/transport.gleam").
 -export([client_message_to_json/1, mount/7, reconcile/1, emit/2, provide/2, attribute_changed/2, event_fired/3, property_changed/2, batch/1, context_provided/2, context_provided_decoder/0, server_message_decoder/0]).
 -export_type([client_message/1, server_message/0]).
@@ -14,7 +14,7 @@
 
 ?MODULEDOC(false).
 
--type client_message(QHB) :: {mount,
+-type client_message(QID) :: {mount,
         integer(),
         boolean(),
         boolean(),
@@ -22,8 +22,8 @@
         list(binary()),
         list(binary()),
         gleam@dict:dict(binary(), gleam@json:json()),
-        lustre@vdom@vnode:element(QHB)} |
-    {reconcile, integer(), lustre@vdom@patch:patch(QHB)} |
+        lustre@vdom@vnode:element(QID)} |
+    {reconcile, integer(), lustre@vdom@patch:patch(QID)} |
     {emit, integer(), binary(), gleam@json:json()} |
     {provide, integer(), binary(), gleam@json:json()}.
 
@@ -147,8 +147,8 @@ client_message_to_json(Message) ->
     list(binary()),
     list(binary()),
     gleam@dict:dict(binary(), gleam@json:json()),
-    lustre@vdom@vnode:element(QHH)
-) -> client_message(QHH).
+    lustre@vdom@vnode:element(QIJ)
+) -> client_message(QIJ).
 mount(
     Open_shadow_root,
     Will_adopt_styles,
@@ -170,7 +170,7 @@ mount(
 
 -file("src/lustre/runtime/transport.gleam", 64).
 ?DOC(false).
--spec reconcile(lustre@vdom@patch:patch(QHK)) -> client_message(QHK).
+-spec reconcile(lustre@vdom@patch:patch(QIM)) -> client_message(QIM).
 reconcile(Patch) ->
     {reconcile, 1, Patch}.
 

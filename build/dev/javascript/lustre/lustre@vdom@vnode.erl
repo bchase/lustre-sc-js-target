@@ -1,5 +1,5 @@
 -module(lustre@vdom@vnode).
--compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch]).
+-compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "src/lustre/vdom/vnode.gleam").
 -export([to_keyed/2, fragment/4, element/9, text/3, unsafe_inner_html/6, to_snapshot/1, to_string_tree/1, to_string/1, to_json/1]).
 -export_type([element/1]).
@@ -14,21 +14,21 @@
 
 ?MODULEDOC(false).
 
--type element(NYU) :: {fragment,
+-type element(NZW) :: {fragment,
         integer(),
         binary(),
         fun((gleam@dynamic:dynamic_()) -> gleam@dynamic:dynamic_()),
-        list(element(NYU)),
-        lustre@internals@mutable_map:mutable_map(binary(), element(NYU))} |
+        list(element(NZW)),
+        lustre@internals@mutable_map:mutable_map(binary(), element(NZW))} |
     {element,
         integer(),
         binary(),
         fun((gleam@dynamic:dynamic_()) -> gleam@dynamic:dynamic_()),
         binary(),
         binary(),
-        list(lustre@vdom@vattr:attribute(NYU)),
-        list(element(NYU)),
-        lustre@internals@mutable_map:mutable_map(binary(), element(NYU)),
+        list(lustre@vdom@vattr:attribute(NZW)),
+        list(element(NZW)),
+        lustre@internals@mutable_map:mutable_map(binary(), element(NZW)),
         boolean(),
         boolean()} |
     {text,
@@ -42,7 +42,7 @@
         fun((gleam@dynamic:dynamic_()) -> gleam@dynamic:dynamic_()),
         binary(),
         binary(),
-        list(lustre@vdom@vattr:attribute(NYU)),
+        list(lustre@vdom@vattr:attribute(NZW)),
         binary()}.
 
 -file("src/lustre/vdom/vnode.gleam", 106).
@@ -104,50 +104,46 @@ is_void_element(Tag, Namespace) ->
 
 -file("src/lustre/vdom/vnode.gleam", 163).
 ?DOC(false).
--spec to_keyed(binary(), element(NZR)) -> element(NZR).
+-spec to_keyed(binary(), element(OAT)) -> element(OAT).
 to_keyed(Key, Node) ->
     case Node of
         {element, _, _, _, _, _, _, _, _, _, _} ->
-            _record = Node,
             {element,
-                erlang:element(2, _record),
+                erlang:element(2, Node),
                 Key,
-                erlang:element(4, _record),
-                erlang:element(5, _record),
-                erlang:element(6, _record),
-                erlang:element(7, _record),
-                erlang:element(8, _record),
-                erlang:element(9, _record),
-                erlang:element(10, _record),
-                erlang:element(11, _record)};
+                erlang:element(4, Node),
+                erlang:element(5, Node),
+                erlang:element(6, Node),
+                erlang:element(7, Node),
+                erlang:element(8, Node),
+                erlang:element(9, Node),
+                erlang:element(10, Node),
+                erlang:element(11, Node)};
 
         {text, _, _, _, _} ->
-            _record@1 = Node,
             {text,
-                erlang:element(2, _record@1),
+                erlang:element(2, Node),
                 Key,
-                erlang:element(4, _record@1),
-                erlang:element(5, _record@1)};
+                erlang:element(4, Node),
+                erlang:element(5, Node)};
 
         {unsafe_inner_html, _, _, _, _, _, _, _} ->
-            _record@2 = Node,
             {unsafe_inner_html,
-                erlang:element(2, _record@2),
+                erlang:element(2, Node),
                 Key,
-                erlang:element(4, _record@2),
-                erlang:element(5, _record@2),
-                erlang:element(6, _record@2),
-                erlang:element(7, _record@2),
-                erlang:element(8, _record@2)};
+                erlang:element(4, Node),
+                erlang:element(5, Node),
+                erlang:element(6, Node),
+                erlang:element(7, Node),
+                erlang:element(8, Node)};
 
         {fragment, _, _, _, _, _} ->
-            _record@3 = Node,
             {fragment,
-                erlang:element(2, _record@3),
+                erlang:element(2, Node),
                 Key,
-                erlang:element(4, _record@3),
-                erlang:element(5, _record@3),
-                erlang:element(6, _record@3)}
+                erlang:element(4, Node),
+                erlang:element(5, Node),
+                erlang:element(6, Node)}
     end.
 
 -file("src/lustre/vdom/vnode.gleam", 210).
@@ -212,9 +208,9 @@ unsafe_inner_html_to_json(Kind, Key, Namespace, Tag, Attributes, Inner_html) ->
 -spec fragment(
     binary(),
     fun((gleam@dynamic:dynamic_()) -> gleam@dynamic:dynamic_()),
-    list(element(NYV)),
-    lustre@internals@mutable_map:mutable_map(binary(), element(NYV))
-) -> element(NYV).
+    list(element(NZX)),
+    lustre@internals@mutable_map:mutable_map(binary(), element(NZX))
+) -> element(NZX).
 fragment(Key, Mapper, Children, Keyed_children) ->
     {fragment, 0, Key, Mapper, Children, Keyed_children}.
 
@@ -225,12 +221,12 @@ fragment(Key, Mapper, Children, Keyed_children) ->
     fun((gleam@dynamic:dynamic_()) -> gleam@dynamic:dynamic_()),
     binary(),
     binary(),
-    list(lustre@vdom@vattr:attribute(NZC)),
-    list(element(NZC)),
-    lustre@internals@mutable_map:mutable_map(binary(), element(NZC)),
+    list(lustre@vdom@vattr:attribute(OAE)),
+    list(element(OAE)),
+    lustre@internals@mutable_map:mutable_map(binary(), element(OAE)),
     boolean(),
     boolean()
-) -> element(NZC).
+) -> element(OAE).
 element(
     Key,
     Mapper,
@@ -271,9 +267,9 @@ text(Key, Mapper, Content) ->
     fun((gleam@dynamic:dynamic_()) -> gleam@dynamic:dynamic_()),
     binary(),
     binary(),
-    list(lustre@vdom@vattr:attribute(NZN)),
+    list(lustre@vdom@vattr:attribute(OAP)),
     binary()
-) -> element(NZN).
+) -> element(OAP).
 unsafe_inner_html(Key, Mapper, Namespace, Tag, Attributes, Inner_html) ->
     {unsafe_inner_html,
         3,
@@ -630,8 +626,8 @@ to_json(Node) ->
     binary(),
     binary(),
     binary(),
-    list(lustre@vdom@vattr:attribute(NZU)),
-    list(element(NZU))
+    list(lustre@vdom@vattr:attribute(OAW)),
+    list(element(OAW))
 ) -> gleam@json:json().
 element_to_json(Kind, Key, Namespace, Tag, Attributes, Children) ->
     _pipe = lustre@internals@json_object_builder:tagged(Kind),

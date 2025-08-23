@@ -1,5 +1,5 @@
 -module(lustre@vdom@events).
--compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch]).
+-compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "src/lustre/vdom/events.gleam").
 -export([new/0, tick/1, remove_event/3, handle/4, has_dispatched_events/2, add_event/5, compose_mapper/2, remove_child/4, add_child/5, from_node/1, add_children/5]).
 -export_type([events/1]).
@@ -14,8 +14,8 @@
 
 ?MODULEDOC(false).
 
--opaque events(OGL) :: {events,
-        lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OGL))),
+-opaque events(OHN) :: {events,
+        lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OHN))),
         list(binary()),
         list(binary())}.
 
@@ -27,35 +27,34 @@ new() ->
 
 -file("src/lustre/vdom/events.gleam", 55).
 ?DOC(false).
--spec tick(events(OGR)) -> events(OGR).
+-spec tick(events(OHT)) -> events(OHT).
 tick(Events) ->
     {events, erlang:element(2, Events), erlang:element(4, Events), []}.
 
 -file("src/lustre/vdom/events.gleam", 101).
 ?DOC(false).
 -spec do_remove_event(
-    lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OHN))),
+    lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OIP))),
     lustre@vdom@path:path(),
     binary()
-) -> lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OHN))).
+) -> lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OIP))).
 do_remove_event(Handlers, Path, Name) ->
     gleam@dict:delete(Handlers, lustre@vdom@path:event(Path, Name)).
 
 -file("src/lustre/vdom/events.gleam", 92).
 ?DOC(false).
--spec remove_event(events(OHK), lustre@vdom@path:path(), binary()) -> events(OHK).
+-spec remove_event(events(OIM), lustre@vdom@path:path(), binary()) -> events(OIM).
 remove_event(Events, Path, Name) ->
     Handlers = do_remove_event(erlang:element(2, Events), Path, Name),
-    _record = Events,
-    {events, Handlers, erlang:element(3, _record), erlang:element(4, _record)}.
+    {events, Handlers, erlang:element(3, Events), erlang:element(4, Events)}.
 
 -file("src/lustre/vdom/events.gleam", 238).
 ?DOC(false).
 -spec remove_attributes(
-    lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OJZ))),
+    lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OLB))),
     lustre@vdom@path:path(),
-    list(lustre@vdom@vattr:attribute(OJZ))
-) -> lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OJZ))).
+    list(lustre@vdom@vattr:attribute(OLB))
+) -> lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OLB))).
 remove_attributes(Handlers, Path, Attributes) ->
     gleam@list:fold(
         Attributes,
@@ -71,18 +70,15 @@ remove_attributes(Handlers, Path, Attributes) ->
 
 -file("src/lustre/vdom/events.gleam", 270).
 ?DOC(false).
--spec handle(events(OKV), binary(), binary(), gleam@dynamic:dynamic_()) -> {events(OKV),
-    {ok, lustre@vdom@vattr:handler(OKV)} |
+-spec handle(events(OLX), binary(), binary(), gleam@dynamic:dynamic_()) -> {events(OLX),
+    {ok, lustre@vdom@vattr:handler(OLX)} |
         {error, list(gleam@dynamic@decode:decode_error())}}.
 handle(Events, Path, Name, Event) ->
     Next_dispatched_paths = [Path | erlang:element(4, Events)],
-    Events@1 = begin
-        _record = Events,
-        {events,
-            erlang:element(2, _record),
-            erlang:element(3, _record),
-            Next_dispatched_paths}
-    end,
+    Events@1 = {events,
+        erlang:element(2, Events),
+        erlang:element(3, Events),
+        Next_dispatched_paths},
     case gleam@dict:get(
         erlang:element(2, Events@1),
         <<<<Path/binary, (<<"\n"/utf8>>)/binary>>/binary, Name/binary>>
@@ -103,34 +99,38 @@ has_dispatched_events(Events, Path) ->
 -file("src/lustre/vdom/events.gleam", 76).
 ?DOC(false).
 -spec do_add_event(
-    lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OGZ))),
+    lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OIB))),
     fun((gleam@dynamic:dynamic_()) -> gleam@dynamic:dynamic_()),
     lustre@vdom@path:path(),
     binary(),
-    gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OGZ))
-) -> lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OGZ))).
+    gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OIB))
+) -> lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OIB))).
 do_add_event(Handlers, Mapper, Path, Name, Handler) ->
     gleam@dict:insert(
         Handlers,
         lustre@vdom@path:event(Path, Name),
-        gleam@dynamic@decode:map(Handler, fun(Handler@1) -> _record = Handler@1,
+        gleam@dynamic@decode:map(
+            Handler,
+            fun(Handler@1) ->
                 {handler,
-                    erlang:element(2, _record),
-                    erlang:element(3, _record),
+                    erlang:element(2, Handler@1),
+                    erlang:element(3, Handler@1),
                     (gleam@function:identity(Mapper))(
                         erlang:element(4, Handler@1)
-                    )} end)
+                    )}
+            end
+        )
     ).
 
 -file("src/lustre/vdom/events.gleam", 65).
 ?DOC(false).
 -spec add_event(
-    events(OGU),
+    events(OHW),
     fun((gleam@dynamic:dynamic_()) -> gleam@dynamic:dynamic_()),
     lustre@vdom@path:path(),
     binary(),
-    gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OGU))
-) -> events(OGU).
+    gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OHW))
+) -> events(OHW).
 add_event(Events, Mapper, Path, Name, Handler) ->
     Handlers = do_add_event(
         erlang:element(2, Events),
@@ -139,17 +139,16 @@ add_event(Events, Mapper, Path, Name, Handler) ->
         Name,
         Handler
     ),
-    _record = Events,
-    {events, Handlers, erlang:element(3, _record), erlang:element(4, _record)}.
+    {events, Handlers, erlang:element(3, Events), erlang:element(4, Events)}.
 
 -file("src/lustre/vdom/events.gleam", 154).
 ?DOC(false).
 -spec add_attributes(
-    lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OIK))),
+    lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OJM))),
     fun((gleam@dynamic:dynamic_()) -> gleam@dynamic:dynamic_()),
     lustre@vdom@path:path(),
-    list(lustre@vdom@vattr:attribute(OIK))
-) -> lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OIK))).
+    list(lustre@vdom@vattr:attribute(OJM))
+) -> lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OJM))).
 add_attributes(Handlers, Mapper, Path, Attributes) ->
     gleam@list:fold(
         Attributes,
@@ -165,7 +164,7 @@ add_attributes(Handlers, Mapper, Path, Attributes) ->
 
 -file("src/lustre/vdom/events.gleam", 294).
 ?DOC(false).
--spec is_reference_equal(OLH, OLH) -> boolean().
+-spec is_reference_equal(OMJ, OMJ) -> boolean().
 is_reference_equal(A, B) ->
     A =:= B.
 
@@ -191,11 +190,11 @@ compose_mapper(Mapper, Child_mapper) ->
 -file("src/lustre/vdom/events.gleam", 250).
 ?DOC(false).
 -spec do_remove_children(
-    lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OKK))),
+    lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OLM))),
     lustre@vdom@path:path(),
     integer(),
-    list(lustre@vdom@vnode:element(OKK))
-) -> lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OKK))).
+    list(lustre@vdom@vnode:element(OLM))
+) -> lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OLM))).
 do_remove_children(Handlers, Path, Child_index, Children) ->
     case Children of
         [] ->
@@ -210,11 +209,11 @@ do_remove_children(Handlers, Path, Child_index, Children) ->
 -file("src/lustre/vdom/events.gleam", 209).
 ?DOC(false).
 -spec do_remove_child(
-    lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OJP))),
+    lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OKR))),
     lustre@vdom@path:path(),
     integer(),
-    lustre@vdom@vnode:element(OJP)
-) -> lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OJP))).
+    lustre@vdom@vnode:element(OKR)
+) -> lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OKR))).
 do_remove_child(Handlers, Parent, Child_index, Child) ->
     case Child of
         {element, _, _, _, _, _, Attributes, Children, _, _, _} ->
@@ -250,11 +249,11 @@ do_remove_child(Handlers, Parent, Child_index, Child) ->
 -file("src/lustre/vdom/events.gleam", 199).
 ?DOC(false).
 -spec remove_child(
-    events(OJL),
+    events(OKN),
     lustre@vdom@path:path(),
     integer(),
-    lustre@vdom@vnode:element(OJL)
-) -> events(OJL).
+    lustre@vdom@vnode:element(OKN)
+) -> events(OKN).
 remove_child(Events, Parent, Child_index, Child) ->
     Handlers = do_remove_child(
         erlang:element(2, Events),
@@ -262,18 +261,17 @@ remove_child(Events, Parent, Child_index, Child) ->
         Child_index,
         Child
     ),
-    _record = Events,
-    {events, Handlers, erlang:element(3, _record), erlang:element(4, _record)}.
+    {events, Handlers, erlang:element(3, Events), erlang:element(4, Events)}.
 
 -file("src/lustre/vdom/events.gleam", 182).
 ?DOC(false).
 -spec do_add_children(
-    lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OJA))),
+    lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OKC))),
     fun((gleam@dynamic:dynamic_()) -> gleam@dynamic:dynamic_()),
     lustre@vdom@path:path(),
     integer(),
-    list(lustre@vdom@vnode:element(OJA))
-) -> lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OJA))).
+    list(lustre@vdom@vnode:element(OKC))
+) -> lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OKC))).
 do_add_children(Handlers, Mapper, Path, Child_index, Children) ->
     case Children of
         [] ->
@@ -288,12 +286,12 @@ do_add_children(Handlers, Mapper, Path, Child_index, Children) ->
 -file("src/lustre/vdom/events.gleam", 120).
 ?DOC(false).
 -spec do_add_child(
-    lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OIA))),
+    lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OJC))),
     fun((gleam@dynamic:dynamic_()) -> gleam@dynamic:dynamic_()),
     lustre@vdom@path:path(),
     integer(),
-    lustre@vdom@vnode:element(OIA)
-) -> lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OIA))).
+    lustre@vdom@vnode:element(OJC)
+) -> lustre@internals@mutable_map:mutable_map(binary(), gleam@dynamic@decode:decoder(lustre@vdom@vattr:handler(OJC))).
 do_add_child(Handlers, Mapper, Parent, Child_index, Child) ->
     case Child of
         {element, _, _, _, _, _, Attributes, Children, _, _, _} ->
@@ -332,12 +330,12 @@ do_add_child(Handlers, Mapper, Parent, Child_index, Child) ->
 -file("src/lustre/vdom/events.gleam", 109).
 ?DOC(false).
 -spec add_child(
-    events(OHW),
+    events(OIY),
     fun((gleam@dynamic:dynamic_()) -> gleam@dynamic:dynamic_()),
     lustre@vdom@path:path(),
     integer(),
-    lustre@vdom@vnode:element(OHW)
-) -> events(OHW).
+    lustre@vdom@vnode:element(OIY)
+) -> events(OIY).
 add_child(Events, Mapper, Parent, Index, Child) ->
     Handlers = do_add_child(
         erlang:element(2, Events),
@@ -346,24 +344,23 @@ add_child(Events, Mapper, Parent, Index, Child) ->
         Index,
         Child
     ),
-    _record = Events,
-    {events, Handlers, erlang:element(3, _record), erlang:element(4, _record)}.
+    {events, Handlers, erlang:element(3, Events), erlang:element(4, Events)}.
 
 -file("src/lustre/vdom/events.gleam", 51).
 ?DOC(false).
--spec from_node(lustre@vdom@vnode:element(OGO)) -> events(OGO).
+-spec from_node(lustre@vdom@vnode:element(OHQ)) -> events(OHQ).
 from_node(Root) ->
     add_child(new(), fun gleam@function:identity/1, root, 0, Root).
 
 -file("src/lustre/vdom/events.gleam", 170).
 ?DOC(false).
 -spec add_children(
-    events(OIV),
+    events(OJX),
     fun((gleam@dynamic:dynamic_()) -> gleam@dynamic:dynamic_()),
     lustre@vdom@path:path(),
     integer(),
-    list(lustre@vdom@vnode:element(OIV))
-) -> events(OIV).
+    list(lustre@vdom@vnode:element(OJX))
+) -> events(OJX).
 add_children(Events, Mapper, Path, Child_index, Children) ->
     Handlers = do_add_children(
         erlang:element(2, Events),
@@ -372,5 +369,4 @@ add_children(Events, Mapper, Path, Child_index, Children) ->
         Child_index,
         Children
     ),
-    _record = Events,
-    {events, Handlers, erlang:element(3, _record), erlang:element(4, _record)}.
+    {events, Handlers, erlang:element(3, Events), erlang:element(4, Events)}.

@@ -1,5 +1,5 @@
 -module(lustre@vdom@path).
--compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch]).
+-compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "src/lustre/vdom/path.gleam").
 -export([add/3, to_string/1, matches/2, event/2]).
 -export_type([path/0]).

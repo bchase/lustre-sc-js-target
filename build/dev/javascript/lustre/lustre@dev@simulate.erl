@@ -1,5 +1,5 @@
 -module(lustre@dev@simulate).
--compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch]).
+-compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "src/lustre/dev/simulate.gleam").
 -export([simple/3, application/3, start/2, message/2, problem/3, model/1, view/1, history/1, event/4, click/2, input/3, submit/3]).
 -export_type([app/3, simulation/2, event/1]).
@@ -12,19 +12,19 @@
 -define(DOC(Str), -compile([])).
 -endif.
 
--opaque app(TJR, TJS, TJT) :: {app,
-        fun((TJR) -> {TJS, lustre@effect:effect(TJT)}),
-        fun((TJS, TJT) -> {TJS, lustre@effect:effect(TJT)}),
-        fun((TJS) -> lustre@vdom@vnode:element(TJT))}.
+-opaque app(THP, THQ, THR) :: {app,
+        fun((THP) -> {THQ, lustre@effect:effect(THR)}),
+        fun((THQ, THR) -> {THQ, lustre@effect:effect(THR)}),
+        fun((THQ) -> lustre@vdom@vnode:element(THR))}.
 
--opaque simulation(TJU, TJV) :: {simulation,
-        fun((TJU, TJV) -> {TJU, lustre@effect:effect(TJV)}),
-        fun((TJU) -> lustre@vdom@vnode:element(TJV)),
-        list(event(TJV)),
-        TJU,
-        lustre@vdom@vnode:element(TJV)}.
+-opaque simulation(THS, THT) :: {simulation,
+        fun((THS, THT) -> {THS, lustre@effect:effect(THT)}),
+        fun((THS) -> lustre@vdom@vnode:element(THT)),
+        list(event(THT)),
+        THS,
+        lustre@vdom@vnode:element(THT)}.
 
--type event(TJW) :: {dispatch, TJW} |
+-type event(THU) :: {dispatch, THU} |
     {event, lustre@dev@query:'query'(), binary(), gleam@json:json()} |
     {problem, binary(), binary()}.
 
@@ -38,10 +38,10 @@
     " [`event`](#event) and [`messgae`](#message) functions.\n"
 ).
 -spec simple(
-    fun((TJX) -> TJY),
-    fun((TJY, TJZ) -> TJY),
-    fun((TJY) -> lustre@vdom@vnode:element(TJZ))
-) -> app(TJX, TJY, TJZ).
+    fun((THV) -> THW),
+    fun((THW, THX) -> THW),
+    fun((THW) -> lustre@vdom@vnode:element(THX))
+) -> app(THV, THW, THX).
 simple(Init, Update, View) ->
     {app,
         fun(Args) -> {Init(Args), lustre@effect:none()} end,
@@ -62,10 +62,10 @@ simple(Init, Update, View) ->
     " > effects you should test your application in a real environment.\n"
 ).
 -spec application(
-    fun((TKE) -> {TKF, lustre@effect:effect(TKG)}),
-    fun((TKF, TKG) -> {TKF, lustre@effect:effect(TKG)}),
-    fun((TKF) -> lustre@vdom@vnode:element(TKG))
-) -> app(TKE, TKF, TKG).
+    fun((TIC) -> {TID, lustre@effect:effect(TIE)}),
+    fun((TID, TIE) -> {TID, lustre@effect:effect(TIE)}),
+    fun((TID) -> lustre@vdom@vnode:element(TIE))
+) -> app(TIC, TID, TIE).
 application(Init, Update, View) ->
     {app, Init, Update, View}.
 
@@ -75,7 +75,7 @@ application(Init, Update, View) ->
     " use the [`message`](#message) and [`event`](#event) functions to simulate\n"
     " events\n"
 ).
--spec start(app(TKN, TKO, TKP), TKN) -> simulation(TKO, TKP).
+-spec start(app(TIL, TIM, TIN), TIL) -> simulation(TIM, TIN).
 start(App, Args) ->
     {Model, _} = (erlang:element(2, App))(Args),
     Html = (erlang:element(4, App))(Model),
@@ -120,7 +120,7 @@ start(App, Args) ->
     " > this with the [`query`](./query.html) module to only snapshot parts of the\n"
     " > page that are relevant to the test.\n"
 ).
--spec message(simulation(TKV, TKW), TKW) -> simulation(TKV, TKW).
+-spec message(simulation(TIT, TIU), TIU) -> simulation(TIT, TIU).
 message(Simulation, Msg) ->
     {Model, _} = (erlang:element(2, Simulation))(
         erlang:element(5, Simulation),
@@ -128,10 +128,9 @@ message(Simulation, Msg) ->
     ),
     Html = (erlang:element(3, Simulation))(Model),
     History = [{dispatch, Msg} | erlang:element(4, Simulation)],
-    _record = Simulation,
     {simulation,
-        erlang:element(2, _record),
-        erlang:element(3, _record),
+        erlang:element(2, Simulation),
+        erlang:element(3, Simulation),
         History,
         Model,
         Html}.
@@ -147,23 +146,22 @@ message(Simulation, Msg) ->
     " > **Note**: logging a problem will not stop the simulation from running, just\n"
     " > like a real application!\n"
 ).
--spec problem(simulation(TMB, TMC), binary(), binary()) -> simulation(TMB, TMC).
+-spec problem(simulation(TJZ, TKA), binary(), binary()) -> simulation(TJZ, TKA).
 problem(Simulation, Name, Message) ->
     History = [{problem, Name, Message} | erlang:element(4, Simulation)],
-    _record = Simulation,
     {simulation,
-        erlang:element(2, _record),
-        erlang:element(3, _record),
+        erlang:element(2, Simulation),
+        erlang:element(3, Simulation),
         History,
-        erlang:element(5, _record),
-        erlang:element(6, _record)}.
+        erlang:element(5, Simulation),
+        erlang:element(6, Simulation)}.
 
 -file("src/lustre/dev/simulate.gleam", 333).
 ?DOC(
     " Introspect the current `model` of a running simulation. This can be useful\n"
     " to debug why a simulation is not producing the view you expect.\n"
 ).
--spec model(simulation(TMH, any())) -> TMH.
+-spec model(simulation(TKF, any())) -> TKF.
 model(Simulation) ->
     erlang:element(5, Simulation).
 
@@ -174,7 +172,7 @@ model(Simulation) ->
     " and/or with the [`query`](./query.html) api to make assertions about the state\n"
     " of the page.\n"
 ).
--spec view(simulation(any(), TMM)) -> lustre@vdom@vnode:element(TMM).
+-spec view(simulation(any(), TKK)) -> lustre@vdom@vnode:element(TKK).
 view(Simulation) ->
     erlang:element(6, Simulation).
 
@@ -188,7 +186,7 @@ view(Simulation) ->
     " also include entries for when the queried event target could not be found in\n"
     " the view and cases where an event was fired but not handled by your application.\n"
 ).
--spec history(simulation(any(), TMR)) -> list(event(TMR)).
+-spec history(simulation(any(), TKP)) -> list(event(TKP)).
 history(Simulation) ->
     _pipe = erlang:element(4, Simulation),
     lists:reverse(_pipe).
@@ -209,11 +207,11 @@ history(Simulation) ->
     " > to parent elements.\n"
 ).
 -spec event(
-    simulation(TLB, TLC),
+    simulation(TIZ, TJA),
     lustre@dev@query:'query'(),
     binary(),
     list({binary(), gleam@json:json()})
-) -> simulation(TLB, TLC).
+) -> simulation(TIZ, TJA).
 event(Simulation, Query, Event, Payload) ->
     gleam@result:unwrap_both(
         begin
@@ -277,15 +275,12 @@ event(Simulation, Query, Event, Payload) ->
                             History = [{event, Query, Event, Data} |
                                 erlang:element(4, Simulation)],
                             {ok,
-                                begin
-                                    _record = Simulation,
-                                    {simulation,
-                                        erlang:element(2, _record),
-                                        erlang:element(3, _record),
-                                        History,
-                                        Model,
-                                        Html}
-                                end}
+                                {simulation,
+                                    erlang:element(2, Simulation),
+                                    erlang:element(3, Simulation),
+                                    History,
+                                    Model,
+                                    Html}}
                         end
                     )
                 end
@@ -300,7 +295,7 @@ event(Simulation, Query, Event, Payload) ->
     " appropriate for event handlers that use Lustre's `on_click` handler or custom\n"
     " handlers that do not decode the event payload.\n"
 ).
--spec click(simulation(TLI, TLJ), lustre@dev@query:'query'()) -> simulation(TLI, TLJ).
+-spec click(simulation(TJG, TJH), lustre@dev@query:'query'()) -> simulation(TJG, TJH).
 click(Simulation, Query) ->
     event(Simulation, Query, <<"click"/utf8>>, []).
 
@@ -320,7 +315,7 @@ click(Simulation, Query) ->
     " and is appropriate for event handlers that use Lustre's `on_input` handler\n"
     " or custom handlers that only decode the event target value.\n"
 ).
--spec input(simulation(TLO, TLP), lustre@dev@query:'query'(), binary()) -> simulation(TLO, TLP).
+-spec input(simulation(TJM, TJN), lustre@dev@query:'query'(), binary()) -> simulation(TJM, TJN).
 input(Simulation, Query, Value) ->
     event(
         Simulation,
@@ -352,10 +347,10 @@ input(Simulation, Query, Value) ->
     " property.\n"
 ).
 -spec submit(
-    simulation(TLU, TLV),
+    simulation(TJS, TJT),
     lustre@dev@query:'query'(),
     list({binary(), binary()})
-) -> simulation(TLU, TLV).
+) -> simulation(TJS, TJT).
 submit(Simulation, Query, Form_data) ->
     event(
         Simulation,

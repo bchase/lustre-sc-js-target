@@ -1,5 +1,5 @@
 -module(lustre@vdom@diff).
--compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch]).
+-compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "src/lustre/vdom/diff.gleam").
 -export([diff/3]).
 -export_type([diff/1, attribute_change/1]).
@@ -14,14 +14,14 @@
 
 ?MODULEDOC(false).
 
--type diff(QLR) :: {diff,
-        lustre@vdom@patch:patch(QLR),
-        lustre@vdom@events:events(QLR)}.
+-type diff(QMT) :: {diff,
+        lustre@vdom@patch:patch(QMT),
+        lustre@vdom@events:events(QMT)}.
 
--type attribute_change(QLS) :: {attribute_change,
-        list(lustre@vdom@vattr:attribute(QLS)),
-        list(lustre@vdom@vattr:attribute(QLS)),
-        lustre@vdom@events:events(QLS)}.
+-type attribute_change(QMU) :: {attribute_change,
+        list(lustre@vdom@vattr:attribute(QMU)),
+        list(lustre@vdom@vattr:attribute(QMU)),
+        lustre@vdom@events:events(QMU)}.
 
 -file("src/lustre/vdom/diff.gleam", 557).
 ?DOC(false).
@@ -58,12 +58,12 @@ property_value_equal(A, B) ->
     boolean(),
     lustre@vdom@path:path(),
     fun((gleam@dynamic:dynamic_()) -> gleam@dynamic:dynamic_()),
-    lustre@vdom@events:events(QMU),
-    list(lustre@vdom@vattr:attribute(QMU)),
-    list(lustre@vdom@vattr:attribute(QMU)),
-    list(lustre@vdom@vattr:attribute(QMU)),
-    list(lustre@vdom@vattr:attribute(QMU))
-) -> attribute_change(QMU).
+    lustre@vdom@events:events(QNW),
+    list(lustre@vdom@vattr:attribute(QNW)),
+    list(lustre@vdom@vattr:attribute(QNW)),
+    list(lustre@vdom@vattr:attribute(QNW)),
+    list(lustre@vdom@vattr:attribute(QNW))
+) -> attribute_change(QNW).
 diff_attributes(Controlled, Path, Mapper, Events, Old, New, Added, Removed) ->
     case {Old, New} of
         {[], []} ->
@@ -397,21 +397,21 @@ diff_attributes(Controlled, Path, Mapper, Events, Old, New, Added, Removed) ->
 -file("src/lustre/vdom/diff.gleam", 49).
 ?DOC(false).
 -spec do_diff(
-    list(lustre@vdom@vnode:element(QLY)),
-    lustre@internals@mutable_map:mutable_map(binary(), lustre@vdom@vnode:element(QLY)),
-    list(lustre@vdom@vnode:element(QLY)),
-    lustre@internals@mutable_map:mutable_map(binary(), lustre@vdom@vnode:element(QLY)),
+    list(lustre@vdom@vnode:element(QNA)),
+    lustre@internals@mutable_map:mutable_map(binary(), lustre@vdom@vnode:element(QNA)),
+    list(lustre@vdom@vnode:element(QNA)),
+    lustre@internals@mutable_map:mutable_map(binary(), lustre@vdom@vnode:element(QNA)),
     lustre@internals@mutable_map:mutable_map(binary(), nil),
     integer(),
     integer(),
     integer(),
     integer(),
     lustre@vdom@path:path(),
-    list(lustre@vdom@patch:change(QLY)),
-    list(lustre@vdom@patch:patch(QLY)),
+    list(lustre@vdom@patch:change(QNA)),
+    list(lustre@vdom@patch:patch(QNA)),
     fun((gleam@dynamic:dynamic_()) -> gleam@dynamic:dynamic_()),
-    lustre@vdom@events:events(QLY)
-) -> diff(QLY).
+    lustre@vdom@events:events(QNA)
+) -> diff(QNA).
 do_diff(
     Old,
     Old_keyed,
@@ -918,10 +918,10 @@ do_diff(
 -file("src/lustre/vdom/diff.gleam", 24).
 ?DOC(false).
 -spec diff(
-    lustre@vdom@events:events(QLT),
-    lustre@vdom@vnode:element(QLT),
-    lustre@vdom@vnode:element(QLT)
-) -> diff(QLT).
+    lustre@vdom@events:events(QMV),
+    lustre@vdom@vnode:element(QMV),
+    lustre@vdom@vnode:element(QMV)
+) -> diff(QMV).
 diff(Events, Old, New) ->
     do_diff(
         [Old],

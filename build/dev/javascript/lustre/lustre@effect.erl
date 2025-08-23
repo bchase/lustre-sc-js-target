@@ -1,5 +1,5 @@
 -module(lustre@effect).
--compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch]).
+-compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "src/lustre/effect.gleam").
 -export([map/2, perform/6, none/0, from/1, before_paint/1, after_paint/1, event/2, select/1, provide/2, batch/1]).
 -export_type([effect/1, actions/1]).
@@ -76,29 +76,29 @@
     "\n"
 ).
 
--opaque effect(NQB) :: {effect,
-        list(fun((actions(NQB)) -> nil)),
-        list(fun((actions(NQB)) -> nil)),
-        list(fun((actions(NQB)) -> nil))}.
+-opaque effect(NRD) :: {effect,
+        list(fun((actions(NRD)) -> nil)),
+        list(fun((actions(NRD)) -> nil)),
+        list(fun((actions(NRD)) -> nil))}.
 
--type actions(NQC) :: {actions,
-        fun((NQC) -> nil),
+-type actions(NRE) :: {actions,
+        fun((NRE) -> nil),
         fun((binary(), gleam@json:json()) -> nil),
-        fun((gleam@erlang@process:selector(NQC)) -> nil),
+        fun((gleam@erlang@process:selector(NRE)) -> nil),
         fun(() -> gleam@dynamic:dynamic_()),
         fun((binary(), gleam@json:json()) -> nil)}.
 
 -file("src/lustre/effect.gleam", 307).
 -spec do_comap_select(
-    actions(NRM),
-    gleam@erlang@process:selector(NRO),
-    fun((NRO) -> NRM)
+    actions(NSO),
+    gleam@erlang@process:selector(NSQ),
+    fun((NSQ) -> NSO)
 ) -> nil.
 do_comap_select(Actions, Selector, F) ->
     (erlang:element(4, Actions))(gleam_erlang_ffi:map_selector(Selector, F)).
 
 -file("src/lustre/effect.gleam", 296).
--spec do_comap_actions(actions(NRI), fun((NRK) -> NRI)) -> actions(NRK).
+-spec do_comap_actions(actions(NSK), fun((NSM) -> NSK)) -> actions(NSM).
 do_comap_actions(Actions, F) ->
     {actions,
         fun(Msg) -> (erlang:element(2, Actions))(F(Msg)) end,
@@ -108,7 +108,7 @@ do_comap_actions(Actions, F) ->
         erlang:element(6, Actions)}.
 
 -file("src/lustre/effect.gleam", 287).
--spec do_map(list(fun((actions(NRC)) -> nil)), fun((NRC) -> NRF)) -> list(fun((actions(NRF)) -> nil)).
+-spec do_map(list(fun((actions(NSE)) -> nil)), fun((NSE) -> NSH)) -> list(fun((actions(NSH)) -> nil)).
 do_map(Effects, F) ->
     gleam@list:map(
         Effects,
@@ -125,7 +125,7 @@ do_map(Effects, F) ->
     " > **Note**: Remember that effects are not _required_ to dispatch any messages.\n"
     " > Your mapping function may never be called!\n"
 ).
--spec map(effect(NQY), fun((NQY) -> NRA)) -> effect(NRA).
+-spec map(effect(NSA), fun((NSA) -> NSC)) -> effect(NSC).
 map(Effect, F) ->
     {effect,
         do_map(erlang:element(2, Effect), F),
@@ -135,10 +135,10 @@ map(Effect, F) ->
 -file("src/lustre/effect.gleam", 335).
 ?DOC(false).
 -spec perform(
-    effect(NRQ),
-    fun((NRQ) -> nil),
+    effect(NSS),
+    fun((NSS) -> nil),
     fun((binary(), gleam@json:json()) -> nil),
-    fun((gleam@erlang@process:selector(NRQ)) -> nil),
+    fun((gleam@erlang@process:selector(NSS)) -> nil),
     fun(() -> gleam@dynamic:dynamic_()),
     fun((binary(), gleam@json:json()) -> nil)
 ) -> nil.
@@ -189,14 +189,16 @@ none() ->
     " }\n"
     " ```\n"
 ).
--spec from(fun((fun((NQF) -> nil)) -> nil)) -> effect(NQF).
+-spec from(fun((fun((NRH) -> nil)) -> nil)) -> effect(NRH).
 from(Effect) ->
     Task = fun(Actions) ->
         Dispatch = erlang:element(2, Actions),
         Effect(Dispatch)
     end,
-    _record = {effect, [], [], []},
-    {effect, [Task], erlang:element(3, _record), erlang:element(4, _record)}.
+    {effect,
+        [Task],
+        erlang:element(3, {effect, [], [], []}),
+        erlang:element(4, {effect, [], [], []})}.
 
 -file("src/lustre/effect.gleam", 180).
 ?DOC(
@@ -221,15 +223,17 @@ from(Effect) ->
     " > **Note**: There is no concept of a \"paint\" for server components. These\n"
     " > effects will be ignored in those contexts and never run.\n"
 ).
--spec before_paint(fun((fun((NQH) -> nil), gleam@dynamic:dynamic_()) -> nil)) -> effect(NQH).
+-spec before_paint(fun((fun((NRJ) -> nil), gleam@dynamic:dynamic_()) -> nil)) -> effect(NRJ).
 before_paint(Effect) ->
     Task = fun(Actions) ->
         Root = (erlang:element(5, Actions))(),
         Dispatch = erlang:element(2, Actions),
         Effect(Dispatch, Root)
     end,
-    _record = {effect, [], [], []},
-    {effect, erlang:element(2, _record), [Task], erlang:element(4, _record)}.
+    {effect,
+        erlang:element(2, {effect, [], [], []}),
+        [Task],
+        erlang:element(4, {effect, [], [], []})}.
 
 -file("src/lustre/effect.gleam", 201).
 ?DOC(
@@ -243,44 +247,52 @@ before_paint(Effect) ->
     " > **Note**: There is no concept of a \"paint\" for server components. These\n"
     " > effects will be ignored in those contexts and never run.\n"
 ).
--spec after_paint(fun((fun((NQJ) -> nil), gleam@dynamic:dynamic_()) -> nil)) -> effect(NQJ).
+-spec after_paint(fun((fun((NRL) -> nil), gleam@dynamic:dynamic_()) -> nil)) -> effect(NRL).
 after_paint(Effect) ->
     Task = fun(Actions) ->
         Root = (erlang:element(5, Actions))(),
         Dispatch = erlang:element(2, Actions),
         Effect(Dispatch, Root)
     end,
-    _record = {effect, [], [], []},
-    {effect, erlang:element(2, _record), erlang:element(3, _record), [Task]}.
+    {effect,
+        erlang:element(2, {effect, [], [], []}),
+        erlang:element(3, {effect, [], [], []}),
+        [Task]}.
 
 -file("src/lustre/effect.gleam", 218).
 ?DOC(false).
 -spec event(binary(), gleam@json:json()) -> effect(any()).
 event(Name, Data) ->
     Task = fun(Actions) -> (erlang:element(3, Actions))(Name, Data) end,
-    _record = {effect, [], [], []},
-    {effect, [Task], erlang:element(3, _record), erlang:element(4, _record)}.
+    {effect,
+        [Task],
+        erlang:element(3, {effect, [], [], []}),
+        erlang:element(4, {effect, [], [], []})}.
 
 -file("src/lustre/effect.gleam", 226).
 ?DOC(false).
 -spec select(
-    fun((fun((NQN) -> nil), gleam@erlang@process:subject(any())) -> gleam@erlang@process:selector(NQN))
-) -> effect(NQN).
+    fun((fun((NRP) -> nil), gleam@erlang@process:subject(any())) -> gleam@erlang@process:selector(NRP))
+) -> effect(NRP).
 select(Sel) ->
     Task = fun(Actions) ->
         Self = gleam@erlang@process:new_subject(),
         Selector = Sel(erlang:element(2, Actions), Self),
         (erlang:element(4, Actions))(Selector)
     end,
-    _record = {effect, [], [], []},
-    {effect, [Task], erlang:element(3, _record), erlang:element(4, _record)}.
+    {effect,
+        [Task],
+        erlang:element(3, {effect, [], [], []}),
+        erlang:element(4, {effect, [], [], []})}.
 
 -file("src/lustre/effect.gleam", 244).
 -spec provide(binary(), gleam@json:json()) -> effect(any()).
 provide(Key, Value) ->
     Task = fun(Actions) -> (erlang:element(6, Actions))(Key, Value) end,
-    _record = {effect, [], [], []},
-    {effect, [Task], erlang:element(3, _record), erlang:element(4, _record)}.
+    {effect,
+        [Task],
+        erlang:element(3, {effect, [], [], []}),
+        erlang:element(4, {effect, [], [], []})}.
 
 -file("src/lustre/effect.gleam", 264).
 ?DOC(
@@ -296,7 +308,7 @@ provide(Key, Value) ->
     " > 2. If you're defining effects yourself, consider whether or not you can handle\n"
     " >    the sequencing inside the effect itself.\n"
 ).
--spec batch(list(effect(NQU))) -> effect(NQU).
+-spec batch(list(effect(NRW))) -> effect(NRW).
 batch(Effects) ->
     gleam@list:fold(
         Effects,

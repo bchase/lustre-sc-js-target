@@ -1,5 +1,5 @@
 -module(lustre@internals@constants).
--compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch]).
+-compile([no_auto_import, nowarn_unused_vars, nowarn_unused_function, nowarn_nomatch, inline]).
 -define(FILEPATH, "src/lustre/internals/constants.gleam").
 -export([empty_dict/0, empty_set/0]).
 
