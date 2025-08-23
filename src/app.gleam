@@ -21,45 +21,43 @@ pub fn main() {
 fn start_server() -> Nil
 
 @external(javascript, "../../../../websocket_server.mjs", "sendToClient")
-fn send_to_client(message: String) -> Nil
+fn send_to_client(ws: JsWebSocket, message: String) -> Nil
 
 // HTML SERVING ----------------------------------------------------------------
 
 /// Serve the main HTML page with the server component
 pub fn serve_html() -> String {
-  let html_content =
-    html([attribute.lang("en")], [
-      html.head([], [
-        html.meta([attribute.charset("utf-8")]),
-        html.meta([
-          attribute.name("viewport"),
-          attribute.content("width=device-width, initial-scale=1"),
-        ]),
-        html.title([], "Lustre Server Component Counter"),
-        html.script(
-          [attribute.type_("module"), attribute.src("/lustre/runtime.mjs")],
-          "",
-        ),
+  html([attribute.lang("en")], [
+    html.head([], [
+      html.meta([attribute.charset("utf-8")]),
+      html.meta([
+        attribute.name("viewport"),
+        attribute.content("width=device-width, initial-scale=1"),
       ]),
-      html.body(
-        [attribute.styles([
-          #("max-width", "32rem"),
-          #("margin", "3rem auto"),
-          #("padding", "1rem"),
-          #("background-color", "#f5f5f5")
-        ])],
-        [
-          // The server component element with WebSocket route
-          server_component.element([
-            server_component.route("/ws"),
-            server_component.method(server_component.WebSocket)
-          ], [])
-        ],
-      ),
-    ])
-    |> element.to_document_string
-
-  html_content
+      html.title([], "Lustre Server Component Counter"),
+      server_component.script(),
+      // html.script(
+      //   [attribute.type_("module"), attribute.src("/lustre/runtime.mjs")],
+      //   "",
+      // ),
+    ]),
+    html.body(
+      [attribute.styles([
+        #("max-width", "32rem"),
+        #("margin", "3rem auto"),
+        #("padding", "1rem"),
+        #("back,ground-color", "#f5f5f5")
+      ])],
+      [
+        // The server component element with WebSocket route
+        server_component.element([
+          server_component.route("/ws"),
+          server_component.method(server_component.WebSocket),
+        ], []),
+      ],
+    ),
+  ])
+  |> element.to_document_string
 }
 
 // RUNTIME SERVING -------------------------------------------------------------
@@ -81,8 +79,10 @@ pub type CounterSocket {
   )
 }
 
+pub opaque type JsWebSocket
+
 /// Initialize a new counter component for a WebSocket connection
-pub fn init_counter_socket() -> CounterSocket {
+pub fn init_counter_socket(ws: JsWebSocket) -> CounterSocket {
   echo "BEGIN `init_counter_socket`"
   let counter_app = counter.component()
   echo "SUCCEEDED `counter.component()`"
@@ -92,14 +92,21 @@ pub fn init_counter_socket() -> CounterSocket {
 
   // Register callback to handle messages from the server component runtime
   let callback = fn(client_message) {
+    echo "!!! CALLBACK ENTERED !!!"
     client_message
     |> server_component.client_message_to_json
     |> json.to_string
-    |> send_to_client
+    |> send_to_client(ws, _)
   }
+  echo "BUILT CALLBACK"
 
-  server_component.register_callback(callback)
+  let result = server_component.register_callback(callback)
+  echo "REGISTERED CALLBACK"
+  echo result
+
+  result
   |> lustre.send(to: component)
+  echo "SENT TO COMPONENT"
 
   CounterSocket(component: component, registered: True)
 }

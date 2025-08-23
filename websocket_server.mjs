@@ -28,7 +28,7 @@ export async function setupWebSocket(server) {
 
     // Initialize the counter component for this connection
     // const counterSocket = appModule.init_counter_socket();
-    const counterSocket = GleamApp.init_counter_socket();
+    const counterSocket = GleamApp.init_counter_socket(ws);
     console.log(counterSocket);
     connections.set(ws, counterSocket);
     console.log("SET");
@@ -78,9 +78,9 @@ export async function setupWebSocket(server) {
 }
 
 // Function called from Gleam to send messages to the client
-export function sendToClient(message) {
-  if (currentSocket && currentSocket.readyState === 1) { // WebSocket.OPEN
-    currentSocket.send(message);
+export function sendToClient(ws, message) {
+  if (ws && ws.readyState === 1) { // WebSocket.OPEN
+    ws.send(message);
     console.log('Sent message to client:', message);
   } else {
     console.warn('No active WebSocket connection to send message to');
