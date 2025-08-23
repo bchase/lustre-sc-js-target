@@ -1,10 +1,18 @@
-$ gleam build && npm run dev
-   Compiled in 0.05s
+$ gleam build && npm run start
+warning: Opaque external type
+   ┌─ /home/bosco/dev/lustre-sc-electron/src/app.gleam:82:1
+   │
+82 │ pub opaque type JsWebSocket
+   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-> lustre-counter-js@1.0.0 dev
-> gleam build && node server.mjs
+This type has no constructors so making it opaque is redundant.
+Hint: Remove the `opaque` qualifier from the type definition.
 
-   Compiled in 0.05s
+   Compiled in 0.02s
+
+> lustre-counter-js@1.0.0 start
+> node server.mjs
+
 Starting Lustre Server Component Counter...
 WebSocket server setup complete on /ws
 🚀 Lustre Server Component Counter running on http://localhost:3000
@@ -17,48 +25,35 @@ src/app.gleam:88
 "SUCCEEDED `counter.component()`"
 src/app.gleam:89
 App(init: //fn(a) { ... }, update: //fn(a, b) { ... }, view: //fn(a) { ... }, config: Config(open_shadow_root: True, adopt_styles: True, delegates_focus: False, attributes: [], properties: [], contexts: [], is_form_associated: False, on_form_autofill: None, on_form_reset: None, on_form_restore: None))
-BEGIN `lustre/runtime/server/runtime.ffi.mjs` `start`
-`app`: App {
-  init: [Function: init$1],
-  update: [Function: update$1],
-  view: [Function: view],
-  config: Config {
-    open_shadow_root: true,
-    adopt_styles: true,
-    delegates_focus: false,
-    attributes: Empty {},
-    properties: Empty {},
-    contexts: Empty {},
-    is_form_associated: false,
-    on_form_autofill: None {},
-    on_form_reset: None {},
-    on_form_restore: None {}
-  }
-}
-`flags`: undefined
-RESULT `app.init(flags)`: [
-  0,
-  Effect {
-    synchronous: Empty {},
-    before_paint: Empty {},
-    after_paint: Empty {}
-  }
-]
-file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/gleam_stdlib/gleam/list.mjs:466
-      let first$1 = list.head;
-                         ^
+src/app.gleam:91
+"SUCCEEDED `lustre.start_server_component`"
+src/app.gleam:101
+"BUILT CALLBACK"
+src/app.gleam:104
+"REGISTERED CALLBACK"
+src/app.gleam:105
+ClientRegisteredCallback(callback: //fn(a) { ... })
+src/app.gleam:95
+"CALLBACK ENTERED"
+Sent message to client: {"kind":0,"open_shadow_root":true,"will_adopt_styles":true,"observed_attributes":[],"observed_properties":[],"requested_contexts":[],"provided_contexts":{},"vdom":{"children":[{"children":[{"content":"Lustre Server Component Counter","kind":2}],"attributes":[{"value":"text-align:center;","name":"style","kind":0}],"tag":"h1","kind":1},{"children":[{"children":[{"content":"-","kind":2}],"attributes":[{"stop_propagation":{"kind":0},"prevent_default":{"kind":0},"name":"click","kind":2},{"value":"padding:10px 20px;font-size:18px;border:1px solid #007cba;border-radius:4px;background-color:#007cba;color:white;cursor:pointer;","name":"style","kind":0}],"tag":"button","kind":1},{"children":[{"content":"Count: ","kind":2},{"content":"0","kind":2}],"attributes":[{"value":"font-size:24px;font-weight:bold;margin:0 20px;","name":"style","kind":0}],"tag":"p","kind":1},{"children":[{"content":"+","kind":2}],"attributes":[{"stop_propagation":{"kind":0},"prevent_default":{"kind":0},"name":"click","kind":2},{"value":"padding:10px 20px;font-size:18px;border:1px solid #007cba;border-radius:4px;background-color:#007cba;color:white;cursor:pointer;","name":"style","kind":0}],"tag":"button","kind":1}],"attributes":[{"value":"display:flex;justify-content:space-between;align-items:center;max-width:400px;margin:0 auto;padding:20px;border:1px solid #ccc;border-radius:8px;font-family:Arial, sans-serif;","name":"style","kind":0}],"tag":"div","kind":1}],"kind":0}}
+src/app.gleam:109
+"SENT TO COMPONENT"
+CounterSocket { component: Runtime {}, registered: true }
+SET
+Received WebSocket message: {"kind":1,"path":"0\t1\t2","name":"click","event":{}}
+src/app.gleam:118
+"RUNTIME MESSAGE PARSED IN `handle_websocket_message`"
+src/app.gleam:119
+ClientDispatchedMessage(message: EventFired(kind: 1, path: "0\t1\t2", name: "click", event: //js({})))
+Error handling WebSocket message: TypeError: Cannot read properties of null (reading 'next_dispatched_paths')
+    at Module.handle (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre/lustre/vdom/events.mjs:78:56)
+    at #handle_client_message (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre/lustre/runtime/server/runtime.ffi.mjs:192:41)
+    at Runtime.send (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre/lustre/runtime/server/runtime.ffi.mjs:58:49)
+    at Module.send (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre/lustre/runtime/client/runtime.ffi.mjs:278:11)
+    at Module.handle_websocket_message (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre_counter_js/app.mjs:138:13)
+    at WebSocket.<anonymous> (file:///home/bosco/dev/lustre-sc-electron/websocket_server.mjs:33:42)
+    at WebSocket.emit (node:events:513:28)
+    at Receiver.receiverOnMessage (/home/bosco/dev/lustre-sc-electron/node_modules/ws/lib/websocket.js:1220:20)
+    at Receiver.emit (node:events:513:28)
+    at Receiver.dataMessage (/home/bosco/dev/lustre-sc-electron/node_modules/ws/lib/receiver.js:596:14)
 
-TypeError: Cannot read properties of undefined (reading 'head')
-    at Module.fold (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/gleam_stdlib/gleam/list.mjs:466:26)
-    at add_attributes (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre/lustre/vdom/events.mjs:132:16)
-    at do_add_child (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre/lustre/vdom/events.mjs:265:12)
-    at add_child (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre/lustre/vdom/events.mjs:270:18)
-    at Module.from_node (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre/lustre/vdom/events.mjs:280:10)
-    at new Runtime (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre/lustre/runtime/server/runtime.ffi.mjs:44:27)
-    at Module.start (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre/lustre/runtime/server/runtime.ffi.mjs:218:10)
-    at Module.init_counter_socket (file:///home/bosco/dev/lustre-sc-electron/build/dev/javascript/lustre_counter_js/app.mjs:100:19)
-    at WebSocketServer.<anonymous> (file:///home/bosco/dev/lustre-sc-electron/websocket_server.mjs:31:36)
-    at WebSocketServer.emit (node:events:513:28)
-
-Node.js v23.5.0
-$
