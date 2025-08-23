@@ -92,7 +92,7 @@ pub fn init_counter_socket(ws: JsWebSocket) -> CounterSocket {
 
   // Register callback to handle messages from the server component runtime
   let callback = fn(client_message) {
-    echo "!!! CALLBACK ENTERED !!!"
+    echo "CALLBACK ENTERED"
     client_message
     |> server_component.client_message_to_json
     |> json.to_string
@@ -115,6 +115,8 @@ pub fn init_counter_socket(ws: JsWebSocket) -> CounterSocket {
 pub fn handle_websocket_message(socket: CounterSocket, message: String) -> CounterSocket {
   case json.parse(message, server_component.runtime_message_decoder()) {
     Ok(runtime_message) -> {
+      echo "RUNTIME MESSAGE PARSED IN `handle_websocket_message`"
+      echo runtime_message
       lustre.send(socket.component, runtime_message)
       socket
     }

@@ -6,18 +6,8 @@ import * as GleamApp from './build/dev/javascript/lustre_counter_js/app.mjs'
 // Store active connections and app module reference
 const connections = new Map();
 let currentSocket = null; // For the external sendToClient function
-let appModule = null;
 
 export async function setupWebSocket(server) {
-  // // Import app module dynamically to avoid circular dependencies
-  // try {
-  //   const appPath = new URL('./build/dev/javascript/lustre_counter_js/app.mjs', import.meta.url).href;
-  //   appModule = await import(appPath);
-  // } catch (error) {
-  //   console.error('Error importing app module in WebSocket setup:', error);
-  //   return;
-  // }
-
   const wss = new WebSocketServer({
     server,
     path: '/ws'
@@ -27,7 +17,6 @@ export async function setupWebSocket(server) {
     console.log('New WebSocket connection established');
 
     // Initialize the counter component for this connection
-    // const counterSocket = appModule.init_counter_socket();
     const counterSocket = GleamApp.init_counter_socket(ws);
     console.log(counterSocket);
     connections.set(ws, counterSocket);
@@ -40,8 +29,8 @@ export async function setupWebSocket(server) {
         console.log('Received WebSocket message:', message);
 
         const socket = connections.get(ws);
-        if (socket && appModule) {
-          const updatedSocket = appModule.handle_websocket_message(socket, message);
+        if (socket) {
+          const updatedSocket = GleamApp.handle_websocket_message(socket, message);
           connections.set(ws, updatedSocket);
         }
       } catch (error) {
@@ -52,8 +41,8 @@ export async function setupWebSocket(server) {
     ws.on('close', () => {
       console.log('WebSocket connection closed');
       const socket = connections.get(ws);
-      if (socket && appModule) {
-        appModule.close_counter_socket(socket);
+      if (socket) {
+        GleamApp.close_counter_socket(socket);
         connections.delete(ws);
       }
       if (currentSocket === ws) {
@@ -64,8 +53,8 @@ export async function setupWebSocket(server) {
     ws.on('error', (error) => {
       console.error('WebSocket error:', error);
       const socket = connections.get(ws);
-      if (socket && appModule) {
-        appModule.close_counter_socket(socket);
+      if (socket) {
+        GleamApp.close_counter_socket(socket);
         connections.delete(ws);
       }
     });
