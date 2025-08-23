@@ -109,7 +109,7 @@ export function init_counter_socket(ws) {
   let component = $[0];
   echo("SUCCEEDED `lustre.start_server_component`", "src/app.gleam", 91);
   let callback = (client_message) => {
-    echo("!!! CALLBACK ENTERED !!!", "src/app.gleam", 95);
+    echo("CALLBACK ENTERED", "src/app.gleam", 95);
     let _pipe = client_message;
     let _pipe$1 = $server_component.client_message_to_json(_pipe);
     let _pipe$2 = $json.to_string(_pipe$1);
@@ -129,6 +129,12 @@ export function handle_websocket_message(socket, message) {
   let $ = $json.parse(message, $server_component.runtime_message_decoder());
   if ($ instanceof Ok) {
     let runtime_message = $[0];
+    echo(
+      "RUNTIME MESSAGE PARSED IN `handle_websocket_message`",
+      "src/app.gleam",
+      118,
+    );
+    echo(runtime_message, "src/app.gleam", 119);
     $lustre.send(socket.component, runtime_message);
     return socket;
   } else {
